@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>When heat readings agree · Cubic torus experiments</title>
+<style>
+:root{--ink:#132e40;--teal:#006860;--warm:#9e4227;--slate:#476071;--line:#c6d4d6;--paper:#f7f6ef;--ice:#e5f1ed;--white:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.46 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:30px 32px 36px}
+header,nav,.bar,.first,.extra,.sub{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink);padding:0 0 9px;letter-spacing:.14em;font-size:11px;text-transform:uppercase;font-weight:750}
+header b{color:var(--teal)}
+.first{margin:26px 0 20px;align-items:flex-end}
+h1,h2,h3,p{margin:0}
+h1,h2,.lead{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(30px,4.1vw,48px);letter-spacing:-.035em;line-height:1.09}
+h2{font-size:25px;line-height:1.2}
+p{color:var(--slate)}
+.first p{margin-top:10px;max-width:690px}
+button{font:inherit;font-weight:600;line-height:1.1;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:5px;cursor:pointer;padding:9px 13px}
+button:hover{background:#eff4ed;border-color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e7a53d;outline-offset:3px}
+nav{gap:0;flex-wrap:nowrap}
+nav button{padding:14px 18px;font-size:14px;border-radius:6px 0 0 6px}
+nav button+button{border-radius:0 6px 6px 0}
+nav button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 350px}
+.chart{padding:20px 23px 21px;min-width:0}
+.sched{font-size:13px;color:var(--slate);margin-top:6px}
+.tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:var(--teal)}
+#slot{font-size:13px;font-weight:650;color:var(--warm)}
+#svg{width:100%;display:block;margin:10px 0 0;cursor:crosshair;touch-action:pan-y;user-select:none}
+#svg text{font:15px system-ui,sans-serif;fill:#456272;font-variant-numeric:tabular-nums}
+#range{display:block;accent-color:var(--teal);height:23px;width:89.1%;margin:-2px 0 9px 8.17%;cursor:pointer}
+#nodes{display:flex;flex-wrap:wrap;gap:5px}
+#nodes button,.extra button{font-size:13px;min-width:48px;padding:8px}
+#nodes button[aria-pressed=true],.extra button[aria-pressed=true]{background:#f8e4d5;border-color:var(--warm);color:#873116}
+#num{background:var(--ice);padding:20px 21px;border-left:1px solid var(--line);min-width:0}
+#num h2{margin-top:5px}
+.numeric,td,code,.read{font-family:Consolas,"Courier New",monospace;font-variant-numeric:tabular-nums}
+.read{font-size:16px;white-space:nowrap}
+.rule{border-top:1px solid #b6cdc8;margin:14px 0}
+ul{margin:0;padding:0;list-style:none}
+#num p{font-size:13px}
+#num .metrics{margin-top:11px}
+.metrics b{display:block;font-size:12px;text-transform:uppercase;color:#456272;letter-spacing:.08em}
+#gap{font-size:19px;font-weight:bold;overflow-wrap:anywhere}
+#status{min-height:58px;margin-top:8px}
+.extra{margin-top:9px;justify-content:flex-start;gap:6px}
+.bottom{display:grid;grid-template-columns:1fr 1.08fr;gap:30px;margin-top:22px}
+table{border-collapse:collapse;font-size:14px;width:100%;text-align:right}
+th{font-size:12px;color:var(--slate);font-weight:550}
+th,td{padding:4px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr.key{background:#f4e6d9}
+.key td:last-child{font-weight:bold;color:var(--warm)}
+.bottom h2{margin:6px 0 11px}
+.lead{font-size:21px;color:var(--ink);line-height:1.34;margin-bottom:10px}
+.copy p:not(.lead){font-size:14px}
+details{border-top:1px solid var(--line);margin-top:15px;padding:12px 0}
+summary{font-size:14px;color:var(--teal);font-weight:bold;cursor:pointer}
+details p{margin-top:8px}
+aside{font-size:12px;color:var(--slate);margin-top:6px}
+footer{margin-top:18px;border-top:1px solid var(--line);padding-top:11px;display:flex;justify-content:space-between;color:var(--slate);font-size:12px}
+@media(max-width:940px){.cols,.bottom{grid-template-columns:1fr}.bottom{gap:18px}#num{border-left:0;border-top:1px solid var(--line)}.first{align-items:flex-start}#status{min-height:0}.read{font-size:17px}.bottom table{max-width:600px}}
+@media(max-width:550px){main{padding:16px 12px}.chart,#num{padding:15px 12px}header{font-size:9px;letter-spacing:.08em}.first{margin:17px 0 14px}.first p{font-size:14px}.bar{gap:4px}h2{font-size:22px}nav{width:100%}nav button{width:50%;padding:12px 4px}td{font-size:clamp(9px,2.8vw,11px)}th,td{padding:5px 1px}.extra button,#nodes button{font-size:12px;min-width:36px;padding:7px 6px}.lead{font-size:19px}.sub{gap:6px}#svg text{font-size:24px}.read{font-size:15px}footer{display:block}footer span{display:block}}
+
+#summary{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 18px;border:1px solid var(--line);border-radius:9px;background:#fefdf8}
+#summary>div{padding:15px 20px;border-left:1px solid var(--line)}
+#summary>div:first-child{border:0}
+#summary b{display:block;font:normal 22px/1.18 Georgia,serif;color:var(--ink)}
+#summary small{display:block;color:var(--slate);font-size:13px;margin-top:4px}
+#summary>div:last-child{background:var(--ice);border-radius:0 8px 8px 0}
+#window{margin-top:24px}
+#window p{font-size:14px}
+#window h2{margin:5px 0 10px}
+#window .asidebox{background:var(--ice);padding:20px 21px;border-left:1px solid var(--line)}
+#window .asidebox[data-bad=true]{background:#f3e8dc}
+#bandbar{position:relative;display:flex;line-height:1.15;align-items:center;justify-content:space-around;font-size:13px;font-weight:650;height:38px;background:#e0f1eb;color:var(--teal);border-radius:6px;margin:29px 0 6px}
+#bandbar>div{height:100%;display:grid;place-items:center;white-space:nowrap}
+#badbar{background:#eed6be;color:#853511;border:1px solid #cc805c;border-width:0 1px}
+#bandbar>i{position:absolute;top:-8px;bottom:-8px;background:linear-gradient(var(--ink) 28%,transparent 28%,transparent 72%,var(--ink) 72%);width:2px}
+#bandbar>i:before{content:"";display:block;width:10px;height:10px;position:relative;background:var(--ink);top:-3px;left:-4px;border-radius:50%}
+#qinput{width:100%;margin:0;display:block;height:26px;accent-color:var(--teal);cursor:pointer}
+#qmarks{display:flex;justify-content:space-between;color:var(--slate);font-size:12px}
+#qtabs{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 7px}
+#qtabs button{font-size:13px;padding:8px 10px}
+#qtabs button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+#qrow{display:grid;grid-template-columns:1fr 1fr;padding-bottom:13px;margin-bottom:12px;border-bottom:1px solid #acbfbc;gap:8px}
+#qrow span{display:block;font-family:Consolas,"Courier New",monospace;font-size:16px;overflow-wrap:anywhere}
+#qrow b{font-size:12px;font-weight:650}
+#window .asidebox h2{font-size:22px;margin-top:8px}
+#window .detail{line-height:1.45;margin:10px 0 0;font-size:13px}
+@media(max-width:940px){#window .asidebox{border-left:0;border-top:1px solid var(--line)}#summary>div{padding:13px 14px}}
+@media(max-width:610px){#summary{display:block}#summary>div{border:0;border-top:1px solid var(--line);padding:10px 12px}#summary b{font-size:19px}#summary small{font-size:12px}#summary>div:last-child{border-radius:0 0 8px 8px}#bandbar{font-size:11px}#qrow span{font-size:14px}#qtabs button{font-size:12px;padding:8px}#window .asidebox{padding:16px 12px}}
+</style>
+<main>
+<header><b>Heat kernel experiments</b><span>Six-dimensional cubic torus</span></header>
+<div class="first">
+<div><h1>When heat readings agree</h1><p>Two displacements can have the same heat readings at several times. Move the slider to see the small differences between those times.</p></div>
+<nav aria-label="Choose an experiment"><button id="six">Six readings</button><button id="seven">Seven readings</button></nav>
+</div>
+<noscript>Enable JavaScript to use the offline chart. The printed examples and proofs are on pages 16–19 of the accompanying PDF.</noscript>
+<section id="summary" aria-label="Main conclusions">
+<div><b>Dimensions 1 to 5</b><small>In dimension d, any d distinct positive times suffice.</small></div>
+<div><b>Seven can fall short</b><small>In dimension six, inequivalent point pairs can agree at seven times.</small></div>
+<div><b>Eight always suffice</b><small>In dimension six, any eight distinct times determine the pair up to isometry.</small></div>
+</section>
+<div class="panel cols">
+<section class="chart">
+<div class="bar"><h2 id="heading">Response difference</h2><span id="slot"></span></div>
+<p class="sched" id="sched"></p>
+<svg id="svg" viewBox="0 0 710 266" aria-label="Difference of normalized heat responses with the certified crossings marked by squares" role="img"></svg>
+<input type="range" min="0" max="320" step="1" value="160" id="range" aria-label="Select a position on the difference curve">
+<div class="sub"><span class="tag">Exact crossings</span><div id="nodes"></div></div>
+</section>
+<section id="num" aria-live="polite">
+<div class="tag">Selected reading</div><h2 id="when"></h2><p id="time"></p>
+<div class="rule"></div>
+<div class="metrics"><b>Heat response at X</b><span class="read" id="x"></span></div>
+<div class="metrics"><b>Heat response at Y</b><span class="read" id="y"></span></div>
+<div class="metrics"><b id="glabel">Difference</b><div class="read" id="gap"></div></div>
+<p id="status"></p><div class="rule"></div>
+<div class="tag">Separate the two answers</div>
+<div class="extra" id="extras"></div>
+</section>
+</div>
+<div class="bottom">
+<section><div class="tag">Geometry</div><h2>Sorted displacement cosines</h2>
+<table aria-label="Approximate cosine coordinates"><thead><tr><th>Axis</th><th>X</th><th>Y</th><th>|X − Y|</th></tr></thead><tbody id="rows"></tbody></table>
+<aside>Rounded centers. The shaded row has the largest coordinate gap.</aside>
+</section>
+<section class="copy">
+<div class="tag">What is certified</div><h2 id="ctitle"></h2>
+<p class="lead" id="copy"></p><p id="source"></p>
+<details><summary>How to read the plotted numbers</summary>
+<p>Fold the coordinate displacements into [0, π] and take cosines. Each sorted list specifies the pair up to an isometry of the cubic torus. The side length is 2π. The normalized response is the product over six axes of 1 + 2 Σ q<sup>n²</sup> cos(nθ), with q = exp(−t).</p>
+<p>The illustration uses the full rational centers in the scripts, 85-digit decimal arithmetic and frequencies 1 through 18. At a marked crossing the displayed zero refers to the exact solutions in the certified boxes. Elsewhere the displayed values approximate the center responses. For the seven-reading example, any additional distinct time separates the two exact displacements.</p>
+</details>
+</section>
+</div>
+<section class="panel cols" id="window" aria-labelledby="wj">
+<div class="chart">
+<div class="tag">A single observation time</div>
+<h2 id="wj">Six readings at the same instant</h2>
+<p>Measure the heat response and its first five time derivatives. This gives six numbers. Drag the slider to see when they identify every displacement in dimension six. The boundary buttons select the exact transition values.</p>
+<div id="bandbar" aria-hidden="true"><div id="leftbar">Works</div><div id="badbar">Can fail</div><div id="rightbar">Works</div><i id="qmark"></i></div>
+<input type="range" id="qinput" min="0" max="900" step="1" value="400" aria-label="Select q in the transition window">
+<div id="qmarks"><span>q = 0.10</span><span>Earlier times →</span><span>0.55</span></div>
+<div id="qtabs">
+<button id="qlate">q = 0.20</button>
+<button id="qleft">Left boundary</button>
+<button id="qthird">q = 1/3</button>
+<button id="qright">Right boundary</button>
+<button id="qearly">q = 0.45</button>
+</div>
+<details><summary>Why the endpoints matter</summary><p>The time parameter q = exp(−t) lies between 0 and 1. Outside the displayed range the six readings always work. The left boundary lies strictly between 0.233602887058 and 0.233602887059. The right lies strictly between 0.397267253705 and 0.397267253706.</p><p>A smaller inverse exponent gives a weaker guarantee when measurements contain errors. If the exponent is α, the largest coordinate error is at most a constant times the measurement error raised to α. The constant can depend on the chosen time.</p></details>
+</div>
+<div class="asidebox" aria-live="polite" id="jet">
+<div id="qrow"><div><b>Parameter q</b><span id="qval"></span></div><div><b>Time t</b><span id="tval"></span></div></div>
+<h2 id="qout"></h2>
+<p id="qinfo"></p>
+<p class="detail" id="qhow"></p>
+</div>
+</section>
+<footer><span>Version 1.0.0</span><span>Runs offline · No network access</span></footer>
+</main>
+<script>
+"use strict";
+const data=@@DATA@@;
+const el=id=>document.getElementById(id),chart=el("svg"),range=el("range");
+let d,seven=false,geo;
+const put=(id,s)=>{el(id).textContent=s};
+const sci=s=>s.replace("E-"," × 10⁻").replace(/10⁻(\d+)$/,(_,x)=>"10⁻"+[...x].map(c=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[c]).join(""));
+function pick(i,extra=false) {
+ const p=extra?d.spots[i]:d.curve[i], mode=seven?"q":"t";
+ if(!extra) range.value=i;
+ const cx=geo.x(i), cy=geo.y(p[5]);
+ el("spot").setAttribute("visibility",extra?"hidden":"visible");
+ el("spot").setAttribute("transform","translate("+cx+" "+cy+")");
+ el("bar").setAttribute("visibility",extra?"hidden":"visible");
+ el("bar").setAttribute("x1",cx);el("bar").setAttribute("x2",cx);
+ put("slot",extra?"Outside the plotted range":p[6]?"Certified crossing":i<d.nodes[0]||i>d.nodes[d.nodes.length-1]?"Beyond the crossings":"Between measurements");
+ put("when",mode+" = "+p[0]);put("time",seven?"Time t ≈ "+p[1]:"Time in normalized units");
+ put("x",p[2]);put("y",p[3]);
+ put("gap",p[6]?"0   ·   exact":sci(p[4]).replace("-","−"));
+ put("status",p[6]?"The exact solutions in the two boxes agree here.":extra?"This additional measurement separates these two answers.":"The plotted difference uses the rational centers and a magnification of 10¹⁵.");
+ for(const b of el("nodes").children)b.setAttribute("aria-pressed",!extra&&Number(b.value)===i);
+ for(const b of el("extras").children)b.setAttribute("aria-pressed",extra&&Number(b.value)===i);
+ if(!extra)range.setAttribute("aria-valuetext",mode+" = "+p[0]);
+}
+function plot() {
+ let lo=seven?-16:-7,hi=seven?16:11;
+ const x=i=>58+632*i/320,y=v=>12+214*(hi-v)/(hi-lo);
+ geo={x,y};
+ const line=(x1,y1,x2,y2,color="#ccdad9")=>'<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+color+'"/>';
+ const label=(a,b,s,side)=>'<text x="'+a+'" y="'+b+'" text-anchor="'+side+'">'+s+'</text>';
+ let svg="";
+ for(const v of (seven?[-12,-6,0,6,12]:[-6,-3,0,3,6,9]))svg+=line(58,y(v),690,y(v),v?"#c7d5d6":"#456272")+label(45,y(v)+5,v,"end");
+ let marks="";
+ for(const i of d.nodes){
+    svg+=line(x(i),12,x(i),226)+label(x(i),253,Number(d.curve[i][0]).toFixed(2),"middle");
+    marks+='<rect x="'+(x(i)-5)+'" y="'+(y(0)-5)+'" width="10" height="10" fill="#9e4227" stroke="#fffefa" stroke-width="2"/>';
+ }
+ const path=d.curve.map((p,i)=>(i?"L":"M")+x(i).toFixed(2)+" "+y(p[5]).toFixed(3)).join(" ");
+ chart.innerHTML=svg+'<path d="'+path+'" stroke="#006860" stroke-width="3" stroke-linejoin="round" fill="none"/>'+marks+
+ '<line id="bar" stroke="#263c53" stroke-width="1.3" stroke-dasharray="5 4" y1="12" y2="226"/><circle id="spot" r="7" fill="#fffefa" stroke="#153e56" stroke-width="3"/>';
+}
+function button(dest,name,k,extra) {
+ const b=document.createElement("button");b.type="button";b.value=k;b.textContent=name;
+ b.addEventListener("click",()=>pick(k,extra));el(dest).append(b);
+}
+function choose(j) {
+ d=data[j];seven=j===1;
+ el("six").setAttribute("aria-pressed",!seven);el("seven").setAttribute("aria-pressed",seven);
+ put("heading",seven?"10¹⁵ × (Y − X)":"10¹⁵ × (X − Y)");
+ put("glabel",seven?"Difference  Y − X":"Difference  X − Y");
+ put("sched",seven?"Horizontal axis q = exp(−t). Time runs from right to left.":"Horizontal axis t. Consecutive times differ by 0.03.");
+ el("nodes").replaceChildren();el("extras").replaceChildren();
+ for(const i of d.nodes)button("nodes",Number(d.curve[i][0]).toFixed(2),i,false);
+ d.spots.forEach((p,i)=>button("extras",(seven?"q = ":"t = ")+p[0],i,true));
+ const gaps=d.anchors[0].map((u,i)=>Math.abs(Number(u)-Number(d.anchors[1][i])));
+ el("rows").innerHTML=gaps.map((x,i)=>'<tr class="'+(x===Math.max(...gaps)?"key":"")+'"><td>'+(i+1)+'</td><td>'+d.anchors[0][i]+'</td><td>'+d.anchors[1][i]+'</td><td>'+x.toFixed(5)+'</td></tr>').join("");
+ put("ctitle",seven?"Seven matching readings":"Six matching readings");
+ put("copy",seven?"The fourth sorted cosine differs by more than 0.18. All seven matches are crossings. An eighth reading at any new time separates these displacements.":"Each of the two answers persists under small changes of all six readings. There is a whole open set of data with at least two answers.");
+ put("source",seven?"See page 18, verify/seven_pair.py and generate/view.py. The proof finds exact solutions within 10⁻⁴⁰ of the two full centers.":"See pages 16–17 and verify/six_pairs.py. The first list is exact. A second answer lies within 10⁻³¹ of the full second center.");
+ plot();pick(seven?34:30);
+}
+function locate(ev) {
+ const r=chart.getBoundingClientRect();
+ pick(Math.max(0,Math.min(320,Math.round(((ev.clientX-r.left)*710/r.width-58)*320/632))));
+}
+chart.addEventListener("pointerdown",locate);
+chart.addEventListener("pointermove",ev=>{if(ev.buttons===1)locate(ev)});
+range.addEventListener("input",()=>pick(Number(range.value)));
+el("six").addEventListener("click",()=>choose(0));
+el("seven").addEventListener("click",()=>choose(1));
+const qL=.2336028870585, qR=.3972672537055;
+const xpos=q=>100*(q-.1)/.45;
+el("leftbar").style.width=xpos(qL)+"%";
+el("badbar").style.width=(xpos(qR)-xpos(qL))+"%";
+el("rightbar").style.width=(100-xpos(qR))+"%";
+const qpresets={qlate:.2,qleft:qL,qthird:1/3,qright:qR,qearly:.45};
+function jet(q,mode=""){
+ const L=mode==="qleft", R=mode==="qright";
+ const bad=!L&&!R&&q>qL&&q<qR;
+ const display=L||R?"≈ "+q.toFixed(9):mode==="qthird"?"1/3":q.toFixed(4);
+ el("qinput").value=Math.round((q-.1)*2000);
+ el("qinput").setAttribute("aria-valuetext",L?"Exact left boundary":R?"Exact right boundary":display);
+ el("qmark").style.left="calc("+xpos(q)+"% - 1px)";
+ put("qval",display);put("tval","≈ "+(-Math.log(q)).toFixed(7));
+ el("jet").dataset.bad=String(bad);
+ put("qout",bad?"Ambiguity is possible":L||R?"Unique at the boundary":"Every pair is identified");
+ put("qinfo",bad?"Some inequivalent displacements have exactly the same six measurements at this time.":L?"A simple zero at the cosine endpoint 1 weakens the sensitivity to small angular changes.":R?"The determinant has a double zero at an interior cosine, between −0.08 and −0.07.":"The determinant has one strict sign. Six measurements made at this time recover the displacement up to symmetry.");
+ put("qhow",bad?"Taking the response and its first seven derivatives guarantees recovery.":"Optimal exponents for sorted cosines and folded angles are "+(L?"1/7 and 1/14.":R?"1/8 and 1/12.":"1/6 and 1/12."));
+ for(const [b,x] of Object.entries(qpresets))el(b).setAttribute("aria-pressed",String(x===q));
+}
+for(const [b,x] of Object.entries(qpresets))el(b).addEventListener("click",()=>jet(x,b));
+el("qinput").addEventListener("input",()=>jet((200+Number(el("qinput").value))/2000));
+jet(1/3,"qthird");
+choose(1);
+pick(160);
+</script>
+</html>

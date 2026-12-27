@@ -1,0 +1,5 @@
+det times 10^42, rounded down 2137 inverse norm <= 18227328572822329488
+det times 10^42, rounded down -1424 inverse norm <= 18306668332685167172
+extra t 3/2 rescaled gap times 10^15 > 4469
+extra t 7/2 rescaled gap times 10^15 > 24320573
+PASS. Two regular answers on open data. A fixed seventh time separates these boxes.

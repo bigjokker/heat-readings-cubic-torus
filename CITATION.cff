@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the paper title, author and version. Programs that check the finite inequalities of the proof accompany the paper."
+title: "Heat readings on a cubic torus"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+date-released: 2026-12-27
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "On a known six-dimensional cubic torus, eight readings of the heat kernel always suffice to determine the relative position of two points up to isometry, and seven can give two different answers. In each dimension d from one to five the sharp count is d. The paper also gives the sign diagram of the sixth determinant and a criterion, with optimal inverse exponents, for a fixed list of six readings. The proof is computer-assisted: programs check the finite inequalities to which the text reduces the problem. AI systems assisted with the research, writing, programming and internal review. There is no independent human referee report."
+keywords:
+  - "flat tori"
+  - "heat kernel"
+  - "inverse problems"
+  - "exponential sums"
+  - "computer-assisted proof"
+preferred-citation:
+  type: unpublished
+  title: "Heat readings on a cubic torus"
+  authors:
+    - name: "bigjokker"
+  year: 2026
+  version: "1.0.0"

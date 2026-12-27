@@ -1,0 +1,6 @@
+residual < 1e-80, seven-column inverse < 80224766002871 sign -1
+largest six-row inverse < 29928647723797972910
+six-row signs by omitted nome [(1, -1), (1, -1), (1, -1), (1, -1), (1, -1), (1, -1), (1, -1)]
+slope intervals times 1e18 [(1557802, 1557803), (-264004, -264003), (106851, 106852), (-80681, -80680), (107745, 107746), (-268379, -268378), (1595700, 1595701)]
+additional reading at log(10), gap times 1e9 > 266
+PASS seven readings, distinct displacements, all crossings transverse

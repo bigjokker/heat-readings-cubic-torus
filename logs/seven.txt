@@ -1,0 +1,3 @@
+Newton row bounds [0.0024650770 +/- 4.11e-11] [0.11483250 +/- 2.46e-9]
+Delta_z, Delta_tt, width test [-124691.8653801 +/- 3.51e-8] [7399508.731048 +/- 1.53e-8] [229308789485.09 +/- 3.08e-4]
+PASS 7 readings in dimension 6

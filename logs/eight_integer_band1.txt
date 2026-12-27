@@ -1,0 +1,15 @@
+H, HALF, D, BITS, N, K, WIDTH 2000 40 20 384 18 13 288
+MASS 3871572140515560294290981175 count 137088 compiled 1.41
+grid 1 600 of 680 elapsed 5.09
+grid 1 620 of 680 elapsed 107.2
+grid 1 640 of 680 elapsed 210.03
+grid 1 660 of 680 elapsed 312.61
+grid 1 680 of 680 elapsed 415.84
+outer 1 600 -1 elapsed 420.97
+outer 1 600 -20 elapsed 517.55
+outer 1 600 -39 elapsed 613.92
+outer 1 680 1 elapsed 619.08
+outer 1 680 20 elapsed 717.53
+outer 1 680 39 elapsed 816.38
+PASS band 1 (600, 680, 20, 120) 159 nodes
+All requested bands passed: [1] 817.81

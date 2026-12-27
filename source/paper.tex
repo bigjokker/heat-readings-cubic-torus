@@ -1,0 +1,736 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.25in,top=1.04in,bottom=1.01in,headheight=16pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor}
+\definecolor{ink}{RGB}{22,57,79}
+\definecolor{accent}{RGB}{0,102,101}
+\definecolor{rust}{RGB}{167,64,35}
+\definecolor{rulegray}{RGB}{188,207,212}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Heat readings on a cubic torus. Sharp counts through dimension six},
+ pdfauthor={bigjokker},pdfsubject={Identifying point pairs by a finite number of heat kernel values},
+ pdfkeywords={flat tori, heat kernel, inverse problems, exponential sums, computer-assisted proof},
+ pdflang={en-US},pdfdisplaydoctitle=true}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\V}{\operatorname{VdM}}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{ink}%
+ Version 1.0.0\hfill\thepage}}\let\@evenfoot\@oddfoot
+\def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{ink}%
+ bigjokker\hfill Heat readings on a cubic torus}\vskip4pt\color{rulegray}\hrule height .45pt}}\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-1.55ex plus -.5ex minus -.1ex}{1ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.1em}
+\linespread{1.235}
+\setlength{\parskip}{.25em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\pg}{\clearpage}
+\newcommand{\parttitle}[1]{\par\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\band}[1]{\noindent{\color{accent}\small\bfseries #1}\par\nobreak}
+\newcommand{\readrow}[2]{#1\dotfill\pageref{#2}\par}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{accent}\bfseries SPECTRAL GEOMETRY\hfill PREPRINT}\par
+\vskip6pt
+{\color{ink}\hrule height 1.3pt}
+\vspace{17pt}
+\noindent{\fontsize{22}{26}\selectfont\bfseries\color{ink} Heat readings on a cubic torus\\[3pt] Sharp counts through dimension six\par}
+\vspace{9pt}
+\noindent{\large bigjokker}\hfill{\small 27 December 2026\quad$\cdot$\quad Version 1.0.0}\par
+\vspace{16pt}
+
+\noindent\textbf{Abstract.}
+How many measurements of heat flow between two points determine their relative position? On a known cubic flat torus, we prove that \emph{every} list of $d$ distinct positive times suffices in dimension $d$ exactly when $d\le5$. In dimension six the sharp count is eight. Seven readings can agree throughout an open set of schedules, while any two inequivalent displacements have at most seven contacts of their heat signals, counted with multiplicity.
+
+At repeated times one takes successive derivatives. For the schedules covered by these positive results, the inverse map is H\"older continuous in the folded angles with optimal exponent $1/(2d)$. In every dimension $d\ge6$ some open sets of schedules of length $d+1$ fail. For each fixed dimension, sufficiently late schedules of length $d$ always work.
+\bigskip
+
+\band{THE ARGUMENT}
+\noindent Positive determinants control the signs through order five. The sixth determinant changes sign. We confine the possible extra crossings to a short time interval and rule out a third one there by a differential inequality.
+\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\readrow{Point pairs, sign changes and stability}{model}
+\readrow{Determinants through order five}{polys}
+\readrow{Six and seven readings that fail}{two}
+\readrow{Why eight suffice}{eight}
+\readrow{Verifying the differential inequality}{angular}
+\readrow{The two transitions of the sixth determinant}{window}
+\readrow{Reproduction and sources}{reader}
+\end{minipage}
+
+\vfill
+\noindent{\footnotesize\color{ink}Computer-assisted proof. The accompanying programs verify finite inequalities. The estimates reducing the infinite series to these tests are given in the text.\par}
+
+\pg
+\section{What the measurements determine}\label{model}
+
+Let $\T^d=\R^d/(2\pi\Z)^d$ have its Euclidean metric. A point pair $(p,r)$ gives the function
+\[
+ H(t)=(2\pi)^d k_t(p,r)
+ =\prod_{i=1}^d B(z_i,t),\qquad
+ B(z,t)=1+2\sum_{n\ge1}e^{-n^2t}T_n(z),
+ \tag{1}\label{eq1}
+\]
+where $k_t$ is the heat kernel for Riemannian volume, $z_i=\cos(r_i-p_i)$ and $T_n(\cos x)=\cos(nx)$. The Fourier basis gives (1). For a known side length $L$ use the angles $2\pi(r_i-p_i)/L$, scale time by $(2\pi/L)^2$ and normalize by $L^d$. Heat kernels on rectangular tori and the inverse problem for pointwise spectra provide related settings \cite{faul,wyman}. Our measurements compare two points of one fixed torus.
+
+Translations move $p$ to zero. Every isometry fixing zero acts by a signed permutation, since it lifts to an orthogonal map preserving the period lattice and its shortest vectors. Thus an answer is precisely the multiset of cosines, or equivalently the sorted folded angles $\arccos z_i\in[0,\pi]$. A time of multiplicity $m$ specifies the value and derivatives of orders $1,\ldots,m-1$ there. A \emph{schedule} counts times with these multiplicities.
+
+\begin{thm}[Identification]\label{thmain}
+For $1\le d\le5$, every schedule of length $d$ identifies every point pair up to isometry. In dimension six every schedule of length eight does so. In any fixed dimension there exists $T_d$ such that every schedule of length $d$ in $[T_d,\infty)$ works. No fixed list of fewer than $d$ such scalar measurements suffices.
+\end{thm}
+
+\begin{thm}[Stability]\label{thnoise}
+For each fixed schedule covered by the positive assertions of Theorem~\ref{thmain}, the inverse is uniformly Lipschitz in the coefficients of the monic polynomial with roots $z_i$. Its optimal uniform exponents are $1/d$ for sorted cosines and $1/(2d)$ for sorted folded angles. No finite supplement of fixed measurements improves either exponent.
+\end{thm}
+
+\begin{thm}[Failure]\label{thbad}
+In dimension six an open set of schedules of length six admits an open set of data with at least two regular answers, that is, answers at which the Jacobian of the six readings is invertible. There is also a time interval such that \emph{every} schedule of length seven inside it admits two distinct answers. For every $d\ge6$ some open set of distinct schedules of length $d+1$ admits two distinct answers.
+\end{thm}
+
+For $d+1$ readings, openness concerns the schedules. The data form a set of empty interior in $\R^{d+1}$. Dropping a reading, at a repeated time its highest derivative, also gives failure at length $d$.
+
+
+\pg
+\section{How signs control the number of agreements}
+
+Write $F=\log B$ and $K=\partial_z F$. The periodic Gaussian formula gives $B>0$ for $t>0$. The series for $B$ is analytic, also near the two endpoints in $z$. Passing to $\log H=\sum_i F(z_i,t)$ preserves contact orders. On any fixed schedule the change of data and its inverse are Lipschitz on the compact data range, since the values are bounded away from zero and the derivative transformation is triangular.
+
+Our central sign test is
+\[
+ \Delta_r(z,t)=\det\big[\partial_z^i\partial_t^j K(z,t)\big]_{0\le i,j<r}>0.
+ \tag{2}\label{sign}
+\]
+We will prove (2) through order five on $[-1,1]\times(0,\infty)$, and through each finite order on a sufficiently late interval. An \emph{evaluation determinant} for $K$ of size $m$ is $\det[K(z_i,t_j)]_{1\le i,j\le m}$ for spatial nodes $z_i$ and time nodes $t_j$. It is \emph{ordered} if both lists of nodes are weakly increasing.
+
+\begin{lemma}\label{positive}
+If (2) holds through size $m$ on $[-1,1]\times I$ for a time interval $I$, every ordered evaluation determinant for $K$ of size at most $m$ is positive there. At repeated spatial or time nodes take derivatives in order starting at zero.
+\end{lemma}
+
+\begin{proof}
+For analytic functions $f_1,\ldots,f_r$ on an interval suppose the successive leading Wronskians are positive. A nontrivial combination has at most $r-1$ zeros, counting multiplicities and endpoints. This is the classical zero count for extended complete Tchebycheff systems \cite{karlin}. For a proof, divide by $f_1>0$ and differentiate. The leading Wronskian of size $k$ of the functions $(f_j/f_1)'$, $2\le j\le r$, equals the old one of size $k+1$ divided by $f_1^{k+1}$. This follows by product differentiation and expansion along the constant column. Induction and Rolle's theorem give the assertion, with constant combinations of the quotients immediate.
+
+Consequently the evaluation determinant on increasing nodes cannot vanish. Its sign is positive by letting the nodes coalesce at an interior point and dividing by the positive Vandermonde. Derivative rows at partial coincidences follow by divided differences, since the zero count still precludes a vanishing determinant.
+
+At fixed $z$, apply this argument in $t$ to $\partial_z^i K$ in increasing order of $i$. For the prescribed time columns this gives all the leading Wronskians in $z$, including for initial strings of repeated times. Apply the argument again in $z$ to these columns.
+\end{proof}
+
+The lemma explains why the sign calculation only needs two variables. Even for a five-dimensional displacement and five unrelated observation times, the test in (2) uses a single position and a single time.
+
+\pg
+\section{Sign changes and the cost of a collision}
+
+Given two putative cosine multisets $X,Y$ of cardinality $d$, put
+\[
+ h(z)=\#\{x\in X:x>z\}-\#\{y\in Y:y>z\}.
+\]
+The log response difference equals $\int_{-1}^1 h(z)K(z,t)\,\dd z$. Distinct multisets give a nonzero step on a nonempty interval. On the whole line $h$ starts and ends at zero. Its total variation is at most $2d$. Each transition between strict signs costs at least two, in addition to the cost of leaving and returning to zero. Thus $h$ has at most $d-1$ sign changes when zero intervals are ignored.
+
+\begin{prop}\label{count}
+If $h$ is nonzero with $\ell$ sign changes and (2) holds through order $\ell+1$ on $[-1,1]\times I$, the two responses agree at most $\ell$ times in $I$, counted with multiplicity.
+\end{prop}
+
+\begin{proof}
+Otherwise take $\ell+1$ vanishing conditions, using initial strings of derivatives at repeated times. Choose one spatial node per sign change, in the gap if there is a zero interval. Form an evaluation determinant with these $\ell$ ordered rows, the chosen time columns and a final row at variable $z$. By Lemma~\ref{positive} the sign off the chosen nodes is the sign of the row permutation into increasing order. It alternates exactly with $h$, up to one overall sign. Its integral against $h$ is nonzero. Expansion along the last row gives zero from the selected vanishing conditions.
+\end{proof}
+
+This proves the order-$d$ identification assertions of Theorem~\ref{thmain} once (2) has been checked. It also applies to large $d$ whenever the two multisets make few sign changes. For the lower bound, work in the open chamber of $d$ distinct, increasing interior cosines. A map of fewer than $d$ fixed readings has a neighborhood of maximal constant rank less than $d$. There its level sets have positive dimension by the constant rank theorem.
+
+\parttitle{Where accuracy is lost}
+For $d=2$, two nearly equal cosines can move apart to first order without changing their sum. A smooth symmetric measurement then changes only to second order. In higher dimensions a similar cancellation can persist to order $d$. We next locate this effect precisely by passing through polynomial coefficients.
+
+\pg
+\section{Sharp uniform stability}\label{stable}
+
+\begin{proof}[Proof of Theorem~\ref{thnoise} under (2), for schedules of length $d$]
+Set $P(w)=\prod_{i=1}^d(w-z_i)$ and use maximum norms. The monic degree-$d$ polynomials with roots in $[-1,1]$ form a compact set in coefficient space. Multiple roots are allowed. For an analytic summand $f$ the sum of $f$ over the roots is analytic in the coefficients near each such polynomial. Indeed it is
+\[
+ \frac{1}{2\pi\ii}\int_{\mathcal C} f(w)\frac{P'(w)}{P(w)}\,\dd w
+\]
+for small circles around the distinct groups of roots, with the local holomorphic extensions chosen there. This applies to $F$ and its prescribed time derivatives.
+
+At distinct roots, the absolute Jacobian of the log readings in coefficient coordinates is the ordered evaluation determinant in Lemma~\ref{positive} divided by $\prod_{i<j}(z_j-z_i)$. The denominator is the absolute determinant of the elementary symmetric functions in the roots, as follows by differentiating the product for $P$. At collisions the quotient extends to a nonzero value by the confluent determinant, with positive factorial divisors and the remaining cross-group factors.
+
+The inverse function theorem gives a local Lipschitz estimate in coefficients even at the boundary. This is global on the image. Otherwise pairs with unbounded inverse ratios would have a subsequence tending to a common image point, hence by injectivity to the same coefficient vector, contradicting the local estimate.
+
+For coefficient error $\delta$ surround the roots of the first polynomial by disks of radius $R\delta^{1/d}$. On the boundary of the union the product has magnitude at least $R^d\delta$, which dominates the perturbation for large fixed $R$ and small $\delta$. Adjust radii slightly to avoid tangencies. Rouché's theorem gives equal root counts per component. Each diameter is at most $2dR\delta^{1/d}$, and sorting a real matching cannot increase its maximum error. Passing to angles costs at most a square root since $|\cos x-\cos y|\ge2|x-y|^2/\pi^2$ on $[0,\pi]$.
+
+For sharpness take a monic polynomial having distinct positive roots, and another obtained by a small nonzero constant perturbation preserving this property. Replace each root $a$ by $1-\eps a$. The new monic polynomials differ by a constant of order $\eps^d$. All fixed analytic symmetric measurements above differ by $O(\eps^d)$, even for any finite supplement. The two cosine lists differ by order $\eps$, the angle lists by order $\sqrt\eps$.
+\end{proof}
+
+
+\pg
+\section{A polynomial certificate in two variables}\label{polys}
+
+Sections 5 to 14 prove (2) for $r\le5$ on $[-1,1]\times(0,\infty)$, in two ranges of time. For $e^{-t}\le18/25$ we clear denominators, truncate the resulting series (Section~6) and certify the truncated polynomial on a rectangle by Bernstein coefficients (Section~7). For small times, $\pi^2/t\ge30$, we use the Gaussian form (Section~8) in three spatial regions: the middle (Sections~9 and~10), near the antipode (Sections~11 and~12) and near zero displacement (Section~13), with one finite comparison for both boundary strips (Section~14). The two ranges overlap (Section~8).
+
+Let $q=e^{-t}$, $D=-q\partial_q=\partial_t$, $h=r(r+1)/2$. We now view $B,K$ as functions of $z,q$. The positive product for $B$ from Jacobi's identity \cite{dlmf} is
+\[
+ B=\prod_{n\ge1}(1-q^{2n})(1+2zq^{2n-1}+q^{4n-2}).
+\]
+Taking the logarithmic derivative in $z$ and expanding the second denominator gives
+\[
+ K=2\sum_{n\ge1}(-1)^{n+1}U_{n-1}(z)\frac{q^n}{1-q^{2n}},
+ \qquad
+ \sum_{n\ge1}U_{n-1}(z)w^n=\frac{w}{1-2zw+w^2}.                 \tag{3}
+\]
+These series and their derivatives converge locally uniformly for $-1\le z\le1$ and $0<q<1$. The coefficient at the first possible power $q^{i+1}$ in entry $(i,j)$ of (2) equals $2^{i+1}i!(-1)^i(-i-1)^j$. Thus
+\[
+ q^{-h}\Delta_r=\prod_{i=0}^{r-1}2^{i+1}(i!)^2+O_r(q)
+\]
+by the Vandermonde determinant, uniformly in $z$. For each fixed $d$ this proves the late-time assertion of Theorem~\ref{thmain} by taking $r=1,\ldots,d$.
+
+\parttitle{Clearing denominators}
+For $1\le r\le5$ we need positivity far from $q=0$ as well. Set $N=1320$, $Q=18/25$. We certify $P=B^{r^2}\Delta_r$ on $0<q\le Q$. Compute through degree $N$ in $q$ using
+\[
+ L_a=B^{a-1}\partial_z^aB,\qquad W_{a,j}=B^{a+j}\partial_z^aD^j\log B,\quad a\ge1.
+\]
+Product differentiation and then the quotient rule give
+\[
+ \begin{split}
+ W_{a,0}&=L_a-\sum_{k=1}^{a-1}\binom{a-1}{k-1}W_{k,0}L_{a-k},\\
+ W_{a,j+1}&=B D W_{a,j}-(a+j)(D B)W_{a,j}.
+ \end{split}                                                   \tag{4}
+\]
+The determinant with $1\le a\le r$ and $0\le j<r$ is $P$. Every product contains $r^2$ factors of $B$ or its derivatives and uses $h$ spatial differentiations. At $q^m$ the frequencies obey $\sum n_\nu^2=m$. Each surviving term thus has $z$-degree at most $\sum n_\nu-h\le r\sqrt m-h$.
+
+\pg
+\section{Bounding the omitted Fourier terms}
+
+For $\rho=19/20$ use the norm $\sum_m |f_m|\rho^m$ on a $q$-series. It is submultiplicative for each fixed $z\in[-1,1]$. The norm of $B$ is below 9 by summing through frequency 25 and using $\rho^{676}/(1-\rho)$ for the positive-frequency remainder before doubling.
+
+Differentiate the generating function in (3) $i$ times. For $z=(s+s^{-1})/2$ the result is
+\[
+ \frac{2^i i!\,w^{i+1}}{(1-sw)^{i+1}(1-w/s)^{i+1}} .
+\]
+The coefficients in $w$ are Laurent polynomials with nonnegative coefficients in $s$. For $|s|=1$ each is bounded by its value at 1. This yields
+\[
+ |\partial_z^i U_{n-1}|\le 2^ii!\binom{n+i}{2i+1}
+       \le \frac{2^ii!}{(2i+1)!} n^{2i+1},
+\]
+by pairing factors $n-k,n+k$. A coefficient at $q^m$ receives at most $m$ divisor contributions and $D^j$ costs $m^j$. For $b=2i+j+2$ use $m^b\le b!\binom{m+b-1}{b}$. The norm of each entry of (2) is bounded by
+\[
+ M_{ij}=\frac{2^{i+1}i!}{(2i+1)!}\frac{b!\rho}{(1-\rho)^{b+1}} .
+\]
+Let $\per$ denote the permanent, the determinant sum with all permutation signs positive. The error after retaining $P$ through $q^N$ and then dividing by $q^h$ is at most
+\[
+ 9^{r^2}\per(M)(Q/\rho)^{N+1}Q^{-h}<10^{-35}.                     \tag{5}
+\]
+Indeed $q^{m-h}/\rho^m$ is largest at $q=Q,m=N+1$ among the omitted terms. The last rational inequality is tested for each $r$.
+
+\parttitle{Why work with the numerator}
+A direct determinant of truncated logarithmic derivatives would need separate error estimates under cancellation. Formula (4) instead yields every coefficient of the cleared determinant exactly through the chosen degree. In particular every omitted term in (5) belongs to the infinite series of this same numerator. The bound on the degree in $z$ on the preceding page is important because it keeps the number of interpolation nodes small.
+
+\pg
+\section{Certifying a rectangle without sampling}
+
+Let $H_0$ denote the retained polynomial for $P/q^h$, with degree bounds $\ell=\lfloor r\sqrt N\rfloor-h$ in $z$ and $m=N-h$ in $q$. Each coefficient of $P$ at $q^k$ has parity $k-h$ in $z$, so $H_0(-z,q)=H_0(z,-q)$. The following procedure requires only integer polynomial arithmetic and the rational comparisons in (5).
+
+\begin{enumerate}
+\item Evaluate (4) and its determinant at integer $z=0,\ldots,\lceil\ell/2\rceil$. Reflect to obtain $\ell+1$ consecutive nodes beginning at $-\lfloor\ell/2\rfloor$. These nodes are for exact interpolation. The heat kernel need never be evaluated off its physical domain.
+\item Take Newton divided differences and form
+\[
+   (1+x)^\ell H_0\left(\frac{x-1}{x+1},q\right)=\sum_{j=0}^{\ell}A_j(q)x^j.
+\]
+A Newton factor $z-z_k$ becomes $(1-z_k)x-(1+z_k)$ on clearing the denominator. The program checks that every division is exact.
+\item For $A_j(q)=\sum_i a_iq^i$ put $V(w)=\sum_i a_i18^i25^{m-i}w^{m-i}$. The joint Bernstein coefficient at $j,k$ is
+\[
+   \frac{[w^{m-k}]V(1+w)}{\binom{\ell}{j}25^m\binom mk}.
+\]
+Substitute $z=2X-1,\ q=QY$ to see this by expanding in the bases $\binom{\ell}{j}X^j(1-X)^{\ell-j}$ and $\binom mkY^k(1-Y)^{m-k}$.
+\end{enumerate}
+
+Both bases are nonnegative and sum to one. The least coefficient bounds the polynomial from below. The full integer calculation in \file{cube_integer.py} gives the following lower bounds. Every minimum occurs at $(j,k)=(0,m)$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$r$ & $\ell$ & $m$ & Coefficients & Lower bound\\\midrule
+1 & 35 &1319&47,520& $1.0028\cdot10^{-1}$\\
+2 & 69 &1317&92,260& $1.5330\cdot10^{-5}$\\
+3 &102 &1314&135,445& $1.6731\cdot10^{-11}$\\
+4 &135 &1310&178,296& $2.9564\cdot10^{-19}$\\
+5 &166 &1305&218,102& $1.5029\cdot10^{-28}$\\\bottomrule
+\end{tabular}
+\end{center}
+All exceed (5). Thus $\Delta_r>0$ for $0<q\le18/25$. At $q=0$ the positive quantity is the normalized series $P/q^h$ extended by its limit.
+
+
+\pg
+\section{The Gaussian representation for small times}\label{gaussian}
+
+To finish (2) it suffices to take $a=\pi^2/t\ge A=30$. The two ranges overlap since
+\[
+ \log(25/18)=0.328504\ldots <0.328987\ldots=\pi^2/30 .
+\]
+For instance use $\pi>3.141$ and the positive exponential series through degree five at $3.141^2/30$. Set
+\[
+ s=\theta/\pi,\quad z=\cos\theta,\quad y=as,\quad u=a-y,\qquad
+ P=\frac{2t}{\pi}\sin\theta\,K.
+\]
+The symbol $P$ now denotes a scaled spatial derivative. The letters introduced in Sections 8 to 14 keep these meanings only there and in Sections 38 to 41, where the same notation returns. The periodized Gaussian, up to a factor independent of $\theta$, is
+\[
+ e^{-\theta^2/(4t)}\sum_{k\in\Z} e^{-ak^2+ky}.
+\]
+Take its negative angular logarithmic derivative and use the Jacobi product on the sum. With $h(X)=(1+e^X)^{-1}$ this gives
+\[
+ P=\frac ya-2\sum_{\substack{p\ge1\\p\ {\rm odd}}}
+       \big\{h(pa-y)-h(pa+y)\big\}.                                 \tag{6}
+\]
+
+\parttitle{Order of differentiation}
+All time columns in what follows take their $a$-derivatives at \emph{fixed $s$}. After forming the columns, the spatial variable can be changed at fixed $a$. In columns $a^j\partial_a^jP$ or $(a\partial_a)^jP$, using rows $\partial_y^i$ gives the sign of (2). Both $a$ and $y$ reverse their original variables, and the factor $P/K$ separates into a time and a spatial factor. Differentiating a common factor or changing variable gives triangular matrices. With rows $\partial_u^i$ the required sign becomes $(-1)^{\binom r2}$.
+
+\parttitle{Endpoints}
+For $v=y$ or $u$ near zero, divide the columns by $v$ and differentiate in $v^2$. Indeed the common spatial factor is now proportional to $\sin(\pi v/a)/v$, analytic in $v^2$ and strictly positive at zero. Also $z=\pm\cos(\pi v/a)$ has nonzero derivative in $v^2$ there. This gives strict tests at the endpoints themselves.
+
+We use three regions. The middle has $u\ge9,\ y\ge7$. On the two boundary strips $u\le9$ and $y\le7$ we construct power series in the squared local coordinate. The last step for both strips is the same polynomial test.
+
+\pg
+\section{The middle region}
+
+At fixed $u,y$ consider Taylor series in an increment $x$ of $u$, so $y$ changes to $y-x$. Put $n=r-1$. Expanding the logistic functions of (6) into exponentials gives arguments
+\[
+ X=\ell(pa-\sigma y+\sigma x)=u+R+bx,\quad
+ k=p\ell,\quad b=\sigma\ell,\quad R=(k-1)u+(k-b)y ,
+\]
+for $\ell\ge1$, $p$ odd positive, $\sigma=\pm1$. The sign in the difference of the two logistic functions is $\sigma(-1)^{\ell+1}$. The nearest term has $k=b=1$. Every other term has $R\ge\min(u,2y)\ge9$, by inspecting $k=1$ and $k>1$. These expansions converge absolutely after all the required differentiations.
+
+Take column zero to be $P$. For $1\le j\le n$ take $(-1)^{j+1}a^j\partial_a^jP/2$. At fixed $s$ this gives the moments $X^j e^{-X}$ with the signs above, since $X$ scales with $a$. By a unit triangular operation replace $X^j$ with $X(X-u)^{j-1}$, holding the center $u$ fixed. Scale columns $1,\ldots,n$ by $e^u/u$, column zero by $a/y$, and all series by $e^x/(1+x/u)$. Row $i$ now extracts the coefficient of $x^i$. The required determinant sign after the column signs is $(-1)^n$.
+
+Keep just $s$ in column zero and the nearest exponential in the other columns. The series are
+\[
+  \frac{e^x(1-x/y)}{1+x/u},\quad 1,\ x,\ \ldots,\ x^{n-1}.           \tag{7}
+\]
+Thus the signed determinant is $g_n$, where
+\[
+  g_i=\sum_{j=0}^i\frac{(-1/u)^j}{(i-j)!}
+                           \left(1-\frac{i-j}{y}\right).
+\]
+For $i\le4$ this alternating sum decreases in each of $1/u$ and $1/y$, and lies in $[0,1/i!]$. Indeed the ratio of successive magnitudes is at most $4(4/3)/9<1$. In the derivative in $1/u$ it is at most $2\cdot3(5/4)/9<1$ when there are two terms to compare. The derivative in $1/y$ is $-\sum_{j<i}(-1/u)^j/(i-j-1)!$. These bounds let us take the lower corner of a box $u\ge U,\ y\ge Y$ for the lower bound on $g_n$.
+
+\pg
+\section{Controlling errors in a determinant}
+
+A term omitted in column zero, including the nearest exponential, contributes up to sign
+\[
+ 2(1+u/y)e^{-(u+R)}\frac{e^{(1-b)x}}{1+x/u}.
+\]
+In column $j\ge1$ an omitted term contributes up to sign
+\[
+ e^{-R}\left(1+\frac{R+(b-1)x}{u+x}\right)(R+bx)^{j-1}e^{(1-b)x}.
+ \tag{8}
+\]
+For $k<20$ bound absolute power coefficients through degree four by multiplying the individual nonnegative majorants. Use the lower endpoints $U,Y$, and $e^{-1}<36788/10^5$ by the exponential series through degree 14. The prefactor $(1+u/y)e^{-u}$ decreases in both variables. In (8) every $R^j e^{-R}$ arising has $j\le4$, so it decreases on the stated range.
+
+For $k\ge20$, $R\ge8(k-1)$. Sum absolute coefficients at $x=1$. In (8) the bracket costs at most $1+(R+k+1)/7$, and $|b|\le k$. The rational and polynomial factors together cost at most $(2R)^5$, also sufficient in column zero since $(1+u/y)e^{-u}<1$. The exponential bound is $e^{-R+k+1}\le e^{-3R/4}$. The product decreases in $R$ in this range. It is at most $(16k)^5 2^{-6(k-1)}$. There are at most $2k$ terms. The ratio of successive bounds including this count is below $1/2$, and twice the first is below $2^{-60}$, added in every entry.
+
+If $B_0$ bounds the absolute entries of (7) and $E$ bounds the errors, the determinant changes in absolute value by at most
+\[
+      \mathcal L=\per(B_0+E)-\per(B_0).                              \tag{9}
+\]
+Expand in the error columns and discard signs. Use $1/i!$ for the first column of $B_0$ and the exact other columns. The following three boxes cover the middle since $u+y\ge30$. The smallest margin is in order five in each box.
+\begin{center}\small
+\begin{tabular}{@{}rrll@{}}
+\toprule
+$U$&$Y$& Leading term at order five & Lower bound for $g_n-\mathcal L$\\\midrule
+9&20&$>0.0219974$&$0.000784342$\\
+10&15&$>0.0207222$&$0.011972461$\\
+15&7&$>0.0128610$&$0.011269103$\\\bottomrule
+\end{tabular}
+\end{center}
+The first margin is under four percent of the leading term. We retain the individual errors in (8) through $k=19$ before applying the uniform tail bound.
+
+
+\pg
+\section{Near the antipode}
+
+For $u\le U=9$, put $w=u/2$, $v=w^2$, $x=(u/U)^2$ and $c=A/a$. Pair the terms $-l,l+1$ in the Gaussian sum to write it as $2e^{-u/2}C$, where
+\[
+ C=\sum_{l\ge0} e^{-l(l+1)a}\cosh((2l+1)\sqrt v),\qquad
+ \frac{2P}{u}=\frac{2C_v}{C}-\frac2a .
+\]
+At fixed $s$ the Euler operator is $\mathcal D=a\partial_a+2v\partial_v$. Multiply column $\mathcal D^jP$ by $2C^r/u$. The resulting functions $F_j$ obey
+\[
+ \begin{aligned}
+ W_0&=2C_v,& W_{j+1}&=C(\mathcal D+1)W_j-(j+1)(\mathcal D C)W_j,\\
+ F_0&=W_0 C^{r-1}-2C^r/a,& F_j&=W_j C^{r-j-1}\quad(1\le j<r).
+ \end{aligned}                                                     \tag{10}
+\]
+The $1$ in $\mathcal D+1$ comes from $u$, and $(\mathcal D+1)(1/a)=0$. The rows are now derivatives in $x$ and the required determinant sign is $(-1)^{\binom r2}$.
+
+\parttitle{Leading terms}
+Keep $l=0$ in all factors of $C$ and keep $2/a$ exactly. The resulting columns are
+\[
+ \cosh^r w\left(\frac{(w\partial_w)^j\tanh w}{w}
+                          -\mathbf1_{j=0}\frac{2c}{A}\right).
+\]
+Only column zero depends on $c$, and it is affine. Define
+$t_k=(2k+1)![w^{2k+1}]\tanh w$ and $f_k=(2k)![w^{2k}]\cosh^r w$.
+Multiplying by $\cosh w$ in the first case and expanding in exponentials in the second gives
+\[
+ t_n=1-\sum_{k<n}\binom{2n+1}{2k+1}t_k,\qquad
+ f_n=2^{-r}\sum_{k=0}^r\binom rk(r-2k)^{2n}.
+\]
+With $S=2n+1$ the leading coefficient of $x^n$ in column $j$ is
+\[
+ \frac{(U/2)^{2n}}{S!}\left[
+ \sum_{k=0}^n\binom S{2k+1}t_k(2k+1)^j f_{n-k}
+ -\mathbf1_{j=0}\frac{2c}{A}S f_n\right].
+\]
+Although $\tanh$ alone has poles, multiplication by $\cosh^r$ removes them for $j<r$, also clear from (10). The resulting series is entire in $x$.
+
+\pg
+\section{Corrections at the antipode}
+
+Group a term in the $r$ factors of (10) by $m=\sum_{\nu=1}^r l_\nu(l_\nu+1)$. This index is even. For $S=2n+1$ the absolute coefficient of $x^n$ in group $m$ of $F_j$ is bounded by
+\[
+ \begin{split}
+ B^u_{mnj}={}&\binom{m/2+r-1}{r-1}
+      \frac{(U/2)^{2n}e^{-mA}}{S!}\\[-2pt]
+ &{}\cdot\left[j!(S+mA)^j(m+1)(r+m)^S
+       +\mathbf1_{j=0}\frac{2S}{A}(r+m)^{S-1}\right].
+ \end{split}                                                       \tag{11}
+\]
+This includes the group $m=0$ used in the leading calculation.
+
+\parttitle{Counting the terms}
+The map $l\mapsto l(l+1)/2$ is injective on the nonnegative integers. Counting weak compositions of $m/2$ bounds the number of tuples by the binomial coefficient in (11). For $\beta_\nu=2l_\nu+1$ we have $\sum\beta_\nu\le r+m$ and $\beta_1\le m+1$. The first factor $2C_v$ contributes
+$\beta_1\sinh(\beta_1\sqrt v)/\sqrt v$ apart from its exponential weight. Multiplying by the other hyperbolic cosines and dropping the parity restrictions in the multinomial sum bounds its coefficient by $\beta_1(\sum\beta_\nu)^S/S!$. The undifferentiated product uses $(\sum\beta_\nu)^{S-1}/(S-1)!$.
+
+\parttitle{Charging the differentiations}
+A monomial $v^k a^b e^{-m_1a}$ in $W_j$ has $0\le b\le j$. On adjoining a term $v^l e^{-m_2a}$ of $C$, the recurrence multiplies by
+\[
+      2k+b+1-2(j+1)l+\big((j+1)m_2-m_1\big)a .
+\]
+The sum of absolute contributions is bounded by $(j+1)(S+ma)$ since $k+l\le n$ and $m_1+m_2\le m$. This yields $j!(S+ma)^j$ after iteration. For $a\ge A=30$ and $j\le4$, the product $(S+ma)^je^{-ma}$ is nonincreasing in $a$. Substituting $A$ proves (11).
+
+This estimate allows small exponential corrections to be bounded independently of the cancellation in the leading determinant. The leading terms retain their signs throughout the calculation.
+
+\pg
+\section{Near zero displacement}
+
+For $y\le Y=7$, use $x=(y/Y)^2$, $c=A/a$, and the following triangular change of columns at fixed $s$,
+\[
+ F_0=\frac{aP}{y},\qquad
+ F_j=\frac{e^a}{4ay}\sum_{\nu=1}^j
+        \binom{j-1}{\nu-1}a^{j-\nu}\,a^\nu\partial_a^\nu P ,
+      \qquad 1\le j<r.                                             \tag{12}
+\]
+The diagonal factors are positive and the determinant sign required is positive. Define
+\[
+ p_j(S,b)=\sum_{k=0}^j\binom jk(S)_k(-b)^{j-k},\qquad
+ (S)_k=k!\binom Sk,\qquad S=2n+1 .
+\]
+The logistic expansion in (6) gives terms $-4(-1)^{\ell+1}e^{-\lambda a}\sinh(\ell y)$ with $\lambda=p\ell$. On $e^{-\lambda a}y^S$ the derivative $a^\nu\partial_a^\nu$ at fixed $s$ acts by the factor $p_\nu(S,\lambda a)$. The combination in (12) gives
+\[
+       p_j(S,(\lambda-1)a)-a p_{j-1}(S,(\lambda-1)a).
+\]
+Indeed apply the linear rule $X^k\mapsto p_k(S,\lambda a)$ to
+$X(X+a)^{j-1}=(X+a)^j-a(X+a)^{j-1}$, using the binomial theorem.
+
+Keep the constant 1 for $F_0$ and the terms with $\lambda=1$ for the other columns. In column $j\ge1$ the resulting coefficient of $x^n$ is
+\[
+           \frac{Y^{2n}}{S!}\left[(S)_{j-1}-\frac cA(S)_j\right].   \tag{13}
+\]
+Use $m=\lambda$ in column zero and $m=\lambda-1$ elsewhere. The omitted groups have $m\ge1$. Each absolute coefficient of $x^n$ in such a group is at most
+\[
+ B^y_{mnj}=\frac{Y^{2n}e^{-mA}}{S!}
+ \begin{cases}
+ 4A m^{S+1},&j=0,\\
+ (m+1)^{S+1}(S+mA)^{j-1}(1+(S+mA)/A),&j\ge1 .
+ \end{cases}                                                       \tag{14}
+\]
+There are at most $\lambda$ possible divisors $\ell$, each at most $\lambda$. Use $|p_j(S,ma)|\le(S+ma)^j$ and monotonicity after multiplying by the exponential. The second line also bounds (13) at $m=0$.
+
+\pg
+\section{One finite comparison for both strips}\label{tststrips}
+
+For now use rows $\partial_x^i/i!$. Retain $0\le n\le160$ and $0\le m<12$. Each bound (11) or (14) times $\binom ni$ is at most
+\[
+  2^{50}(m+5)^6 e^{-26m}\frac{(8m+26)^S}{S!}.                       \tag{15}
+\]
+In detail, $\binom ni\le S^4$ and the tuple factor is at most $(m+5)^4$. The remaining factors including these two, apart from the exponential, factorial and $S$-th powers, are bounded by $2^{10}(m+5)^6(S+30m)^8$. The bases of the powers may be taken as $9(m+5)/2$ and $7(m+1)$. Use $v^8\le8!\,8^8e^{v/8}<2^{40}e^{v/8}$ at $v=S+30m$, then $e^{1/8}<8/7$.
+
+For $m\ge12$ sum over all powers $S$. For $n>160$ insert $2^{S-322}\ge1$ and sum over all $S,m$, including the leading group $m=0$. The two first terms in the resulting sums over $m$ are
+\[
+   2^{50}17^6 e^{26-18\cdot12},\qquad
+   2^{50-322}5^6 e^{52}.
+\]
+The ratios are bounded by $(6/5)^6e^{-10}<1/2$. Twice the sum of the first terms is below $2^{-135}$ using $8/3<e<3$. This bounds every omitted entry on $0\le x\le1$.
+
+\parttitle{The exact test}
+Use ordinary derivative rows, hence tail allowance $i!\,2^{-135}$. For corrections with $1\le m<12$ substitute $e^{-30}<94/10^{15}$ by the exponential series through degree 99. All retained coefficients have common denominator dividing
+\[
+             321!\cdot30\cdot4^{160}\cdot(10^{15})^{11}.
+\]
+Let $B_0$ be the matrix made with the larger absolute leading power coefficient at $c=0,1$ before differentiating. Let $E$ be the matrix of correction bounds plus the tails as constant terms. Apply (9) pointwise. If $b$ columns vary affinely with $c$, expand the signed leading determinant as $\sum_{k=0}^b c^k(1-c)^{b-k}P_k(x)$ by choosing endpoints. Thus it suffices to check $P_k-\binom bk\mathcal L>0$ for each $k$. For each such polynomial $p$ of degree $l$, all coefficients of $(1+w)^l p(w/(1+w))$ are positive, including the two endpoints. In \file{cube_strips.py} all 13,500 tests pass. This proves (2) through order five, giving Theorems~\ref{thmain} and~\ref{thnoise} for these orders.
+
+
+\pg
+\section{Two regular answers to six readings}\label{two}
+
+Take the exact times $1.25,1.28,1.31,1.34,1.37,1.40$. The left column gives the exact cosines of one answer. There is a second answer within $10^{-31}$ in maximum norm of the full rational center in \file{six_pairs.py}. The right column shows it rounded to twelve decimal places.
+\begin{center}
+\begin{tabular}{@{}rr@{}}
+\toprule
+$X$ (exact)& $Y$ (rounded)\\\midrule
+0.0176113293 & 0.018334859347\\
+0.2332629200 & 0.227164214176\\
+0.4483307165 & 0.473697915778\\
+0.6649581005 & 0.622331542637\\
+0.8289296744 & 0.870609898018\\
+0.9701820655 & 0.951135565943\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Both answers have invertible Jacobians. Every perturbation of the six normalized readings by less than $10^{-54}$ in maximum norm still has one solution in each of the two indicated boxes. This very small bound suffices for an open set. It gives no estimate of the largest such set.
+
+\begin{center}
+\input{crossings.tex}
+\end{center}
+\noindent{\small\textbf{Six crossings.} The difference of the normalized heat responses, enlarged by $10^{15}$. The curve illustrates the rational centers. The squares mark the exact times. The bounds on the following page prove that the two exact responses cross at each mark.\par}
+
+\smallskip
+A further reading at $t=3/2$ separates these boxes by more than $4.469\cdot 10^{-12}$, and one at $7/2$ by more than $2.4320573\cdot10^{-8}$. The seven-reading ambiguity proved later uses a different pair and a different schedule.
+
+\pg
+\section{A rational certificate for the example}
+
+Write $P$ for the six values in (1) and $r_0=10^{-31}$. For all eight times used on page~\pageref{two}, $q=e^{-t}<1/3$. On $[-1,1]$ we have $|T_n^{(i)}|\le n^{2i}$ for $n\ge1$. Indeed $T_n'=nU_{n-1}$ and $U_{n-1}(\cos x)$ is the sum of $n$ complex phases of frequencies bounded by $n$. Pairing them gives a nonnegative sum of cosine polynomials, so the bound follows by induction. Thus $B,B_z,B_{zz}$ have absolute values below 3, with tails from frequency 17 bounded by $4\cdot17^4/3^{289}$. Each Hessian entry of a product in (1) is bounded by $3^6$.
+
+\parttitle{Computing at the centers}
+Put $S=10^{120}$. Expand $e^t$ through degree 160. Its omitted tail is at most its first omitted term times $(1-t/162)^{-1}$, below $1/S$. After taking reciprocal powers and rounding down on the $1/S$ grid the error per weight is at most $(1+n^2)/S$ by telescoping. Evaluate $T_n,T_n'$ exactly and round each resulting unary sum down on the same grid. The program combines these errors with the tail and telescopes each product. Every output and Jacobian entry has error at most $E=10^{-102}$.
+
+\parttitle{Proving existence}
+For the two rational Jacobians $J$ the integers $\lfloor10^{42}\det J\rfloor$ are $2137$ and $-1424$, respectively. Adjugate row sums give $\|J^{-1}\|_\infty<10^{20}$. In either closed box,
+\[
+ \|I-J^{-1}DP\|_\infty\le \|J^{-1}\|_\infty\,6(E+6\cdot3^6 r_0)<1/4 .
+\]
+The true center residual is below $10^{-56}$. For target $b$ within $10^{-54}$ of the first output, $x\mapsto x-J^{-1}(P(x)-b)$ moves either center by less than $r_0/2$. It contracts the corresponding box into itself. The boxes are strictly ordered and disjoint. The inverse function theorem now allows both the target and the times to vary.
+
+\parttitle{Checking the crossings}
+For time derivatives use the majorant $2\sum n^6 3^{-n^2}<3$ for $B_t,B_{zt}$. The same grid gives center error below $10^{-100}$ per time derivative. Add $2\cdot6^2\cdot3^6r_0$ for moving the centers. In units of $10^{-15}$ the differences of the slopes lie strictly between the following integers, in schedule order,
+\[
+ (-1397,-1396),\ (253,254),\ (-116,-115),\ (104,105),\
+ (-189,-188),\ (849,850).
+\]
+The two extra-time gaps use the center differences less $2E+12\cdot3^6 r_0$.
+
+
+\pg
+\section{An explicit seven-time experiment}\label{sevenexample}
+
+Take $q_j=j/100$, so $t_j=\log(100/j)$, for $34\le j\le40$. There are two answers at exactly these seven times. Here both columns are rounded to twelve decimal places. The full centers in \file{seven_pair.py} have 85 digits after the decimal point. The last row is not a misprint: the centers have $Y_6=X_6+0.04$ exactly, and the answers certified below keep this within $10^{-40}$.
+
+\begin{center}
+\begin{tabular}{@{}rr@{}}
+\toprule
+$X$ (rounded)& $Y$ (rounded)\\\midrule
+$-0.398881417913$ & $-0.402192108683$\\
+$-0.247659854684$ & $-0.215896290220$\\
+$-0.006536231188$ & $-0.119502532024$\\
+$ 0.014079791157$ & $ 0.197398827323$\\
+$ 0.343895262532$ & $ 0.205100737640$\\
+$ 0.423256690932$ & $ 0.463256690932$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The fourth sorted cosine differs by over $0.18$. At $t=\log 10$ the normalized responses differ by more than $2.66\cdot10^{-7}$. Dropping \emph{any} one of the seven original times gives six readings at which both answers have invertible derivatives.
+
+\parttitle{Independent certificate}
+Solve the equations $H_Y-H_X=0$. Freeze all but the seven coordinates $X_1,X_2,X_3,X_5,Y_1,Y_5,Y_6$. Use $q\le1/2$ and keep frequencies through 21. The tail of each unary series needed for $B,B_z,B_{zz},B_t,B_{zt}$ is bounded by $4\cdot22^4\,2^{-484}$. Each has magnitude below 5 by the same derivative bounds as before. Round the exact truncated rational unary sums down on the $10^{-110}$ grid. The resulting product values and first derivatives have error below $E=10^{-100}$, since $36\cdot6^5(10^{-110}+4\cdot22^4\,2^{-484})<E$.
+
+For the selected Jacobian the program checks an inverse norm below $10^{14}$ and a true residual below $10^{-80}$. The fourteen six-row inverse norms are below $3\cdot10^{19}$. In a box of radius $R=10^{-40}$ the derivative variation test is bounded by
+\[
+       3\cdot10^{19}\cdot 7\big(E+12\cdot 5^6R\big)<1/4 .
+\]
+The contraction argument applies. The seven-time equality persists under small changes of schedule by the implicit function theorem. The derivative of $H_Y-H_X$ in time has alternating signs, starting positive in order of increasing $j$, with absolute values above $8\cdot10^{-14}$. Here the center-to-box allowance is $2E+72\cdot5^6R$. The next argument explains why even arbitrarily closely spaced times can fail.
+
+
+\pg
+\section{A cluster producing seven equalities}\label{seven}
+
+To allow arbitrary times in a short interval we use a point $(z_*,t_*)$ where $\Delta_6$ and $\partial_t\Delta_6$ both vanish. There, as $\Delta_5>0$, a nonzero combination of the six spatial jets $\partial_z^iK(z_*,\cdot)$, $i\le5$, vanishes to order seven in time. This section certifies the point and the inequalities (16). Section~19 moves the six positions apart, Section~20 turns the combination into two distinct displacements and separates the seven times, and Section~21 adds coordinates.
+
+\parttitle{The derivative test}
+Let $M_{ij}=\partial_z^i\partial_t^jK$. Denote a minor on ordered index lists $I,J$ by $[I,J]$, with indices starting at zero. Put
+\[
+ \begin{gathered} R=012345,\quad S=012346,\quad U=012347,\quad V=012356,\\ D=[R,R]=\Delta_6,\quad C=\frac{[U,R]}{42}-\frac{[V,R]}{30}.\end{gathered}
+\]
+Use $q=e^{-t}$. The certificate \file{seven_rational.py} gives a point $(z_*,q_*)$ near
+\[
+ (-0.1039009881603712323,\ 0.3913019305035138012),
+ \qquad t_*\simeq0.9382758162,
+\]
+with
+\[
+ \begin{gathered}
+ D=D_t=0,\qquad -124692<D_z<-124691,\\
+ 7399508<D_{tt}<7399509,\qquad
+ 229308789484<D_z C_t-D_{zt}C<229308789487 .
+ \end{gathered}                                                     \tag{16}
+\]
+Differentiating determinants yields $D_z=[S,R]$, $D_t=[R,S]$, $D_{zt}=[S,S]$ and $D_{tt}=[R,U]+[R,V]$. In $C_t$ replace the column list $R$ by $S$.
+
+\parttitle{The interval calculation}
+The exact decimal center in the script has 61 digits after the decimal point in each coordinate. On the closed square of radius $2^{-140}$ the map
+\[
+ (z,q)\longmapsto (z+D/125000,\ q+D_t/19000000)
+\]
+moves the center by less than a quarter radius. Its absolute derivative row sums are below $0.003$ and $0.115$, using $\partial_q=-q^{-1}\partial_t$. This proves existence by contraction. The inequalities in (16) and $[01234,01234]>0$ are checked throughout the square.
+
+The calculation uses integer intervals on the $2^{-600}$ grid with outward rounding. For each derivative of $B$ of orders $i\le8,\ j\le7$ add a symmetric error $4\cdot24^{2(i+j)}2^{-576}$ after retaining frequencies through 23. Indeed $q<1/2$ and the majorant ratio from frequency 24 on is at most $(25/24)^{30}2^{-49}<1/2$.
+
+Compute the Taylor series of $B(z+X,t+Y)$ modulo $(X^9,Y^8)$, writing it as $B(z,t)(1+U)$ with $U$ of zero constant term. Then $\log(1+U)=\sum_{j=1}^{15}(-1)^{j-1}U^j/j$ in this ring. Extract the derivatives by multiplying by factorials, and take the minors by permutation expansion.
+
+\pg
+\section{From a single position to six distinct positions}
+
+Take $u=(-5,-3,-1,1,3,5)$, $Z_i=z+\delta u_i$, and $\omega=\delta^2$. Define
+\[
+ \mathcal A(z,\omega,t)=
+ \frac{\prod_{r=0}^{5}r!}{\prod_{i<j}(Z_j-Z_i)}
+       \det\big(\partial_t^j K(Z_i,t)\big)_{1\le i\le6,\;0\le j\le5}.
+\]
+The alternating analytic numerator is divisible by the Vandermonde. Reversing the nodes shows that the quotient is even in $\delta$ and hence analytic in $\omega$. Its first coefficients are
+\[
+      \mathcal A(z,0,t)=D,\qquad \mathcal A_\omega(z,0,t)=35C.       \tag{16a}
+\]
+
+\parttitle{Origin of the constants}
+Expand each column in powers of $\delta u_i$. Only distinct exponent lists contribute. The leading list is $R$. At total excess two only $U$ and $V$ remain. Their alternant quotients are $\sum_{i\le j}u_i u_j=35$ and $\sum_{i<j}u_i u_j=-35$. In this symmetric case one may reduce the sixth and seventh powers by
+\[
+       \prod_i(X-u_i)=X^6-35X^4+\text{terms of degree at most two}.
+\]
+In $V$ the fourth power goes past the fifth, giving the minus sign. The factorial ratios are $5!/7!=1/42$ and $4!/6!=1/30$, giving (16a).
+
+\parttitle{Two uses of transversality}
+At $\omega=0$ solve $\mathcal A=\mathcal A_t=0$ in $z,t$. The Jacobian determinant at (16) is $D_zD_{tt}\ne0$. By the implicit function theorem the solution extends to every sufficiently small positive $\omega$, with distinct interior $Z_i$. The Jacobian in $z,\omega$ at this solution, now holding time fixed, tends to
+\[
+            35(D_zC_t-D_{zt}C)\ne0.
+\]
+Fix one sufficiently small positive width and its corresponding time $t_0$. The first five nodes evaluated on the first five time columns have nonzero determinant by the five-row test and the Vandermonde limit. Also $\mathcal A_{tt}\ne0$ by continuity.
+
+There is a distinction between the limiting time and the center of the schedule used below. In fact
+\[
+ t'(0)=-35(D_zC_t-D_{zt}C)/(D_zD_{tt})>0.
+\]
+We center at $t_0>t_*$ with positive width. Such centers approach $t_*$ from above.
+
+\pg
+\section{Perturbing both the displacements and the times}
+
+Set $v_6=1$ and consider
+\[
+ H_\eps(t)=\sum_{i=1}^6
+        \frac{F(Z_i+\eps v_i,t)-F(Z_i,t)}{\eps}.
+\]
+The expression extends analytically to $\eps=0$ with value $\sum_i v_i K(Z_i,t)$. At zero solve $H_0^{(j)}(t_0)=0$ for $0\le j\le4$ in $v_1,\ldots,v_5$, smoothly in $z,\omega$.
+
+\parttitle{The two remaining equations}
+After this elimination, $H_0^{(5)}$ and $H_0^{(6)}$ at $t_0$ are $\mathcal A$ and $\mathcal A_t$ times the same nonzero factor. Indeed, add $v_i$ times row $i$ of the node matrix to its last row for $i=1,\ldots,5$. Expansion along that row leaves the same five-row determinant in both cases. For $\mathcal A_t$ only the last column changes, since differentiation of any other column repeats its successor.
+
+Consequently all seven equations hold with nonsingular Jacobian in the seven variables $v_1,\ldots,v_5,z,\omega$. Furthermore columns 5 and 6 lie in the span of columns 0 through 4. In $\mathcal A_{tt}$ the term with columns $V$ vanishes and the remaining term is the residual for column 7 up to a nonzero factor. Hence $H_0^{(7)}(t_0)\ne0$.
+
+\parttitle{Leaving the diagonal}
+The implicit function theorem gives a solution for all sufficiently small $\eps\ne0$. Stay in disjoint neighborhoods of the six ordered coordinates. The last entries differ by $\eps$, so the lists cannot be permuted to agree. At the central schedule the difference of the responses has order exactly seven, since passing from log readings to positive readings preserves the contact order.
+
+\parttitle{Seven arbitrary nearby times}
+Replace the seven derivatives by the successive divided differences at the first $1,\ldots,7$ nodes. These depend analytically on the nodes near coincidence by Taylor expansion. At coincidence the $j$th derivative is divided by $j!$. Thus the same implicit function argument works for all lists in an interval about $t_0$, and the seven equations keep full row rank in the joint displacement variables. For distinct nodes ordinary evaluation is related to these equations by invertible triangular operations. At a repeated node the equations impose consecutive derivatives as in the statement of Theorem~\ref{thmain}.
+
+\pg
+\section{Extending the failure to higher dimension}
+
+Let $m=d-6>0$. Start at the limiting solution of the previous section and take $\eps=\lambda\eta$ with $\lambda>0$ fixed small and $\eta\downarrow0$. Add $m$ coordinates in angles, near the antipode,
+\[
+           X_i'=\pi-\eta b_i,\qquad Y_i'=\pi-\eta a_i.
+\]
+Choose distinct positive $a_i$ and vary $b_i$ near them. In the old seven equations divide the log differences by $\lambda\eta$ as before. The extra terms disappear in the limit since $\cos(\pi-\eta b_i)=-1+O(\eta^2)$. This also holds after taking the time and parameter derivatives needed above.
+
+Use $m$ more times $\eta s_j$ with distinct $s_j>0$. In these rows keep the unscaled log differences. Their limits are
+\[
+ \frac{\lambda L}{s_j}
+   +\sum_{i=1}^m\left(\log\cosh\frac{\pi b_i}{2s_j}
+                          -\log\cosh\frac{\pi a_i}{2s_j}\right),
+ \qquad L=-\frac14\sum_{i=1}^6v_i
+              \left.\frac{\dd}{\dd z}(\arccos z)^2\right|_{Z_i}.   \tag{16b}
+\]
+The nearest image for an old angle gives the linear term with a Taylor remainder $O(\lambda^2\eta)$. The two nearest images for each new angle give the hyperbolic cosine, with a quadratic correction $-\eta(b_i^2-a_i^2)/(4s_j)$. The remaining images give errors bounded with derivatives by a power of $\eta^{-1}$ times $e^{-c/\eta}$ for some $c>0$. These bounds are uniform on a small compact neighborhood of the unknowns and positive $s_j$. The errors in the old equations are $O(\eta/\lambda)$ at fixed $\lambda$. All vanish in $C^1$ in the unknowns.
+
+In the limiting equations first set $\lambda=0$. Then $b=a$ solves (16b). Its Jacobian in $b$ is $(w_j\tanh(w_j a_i))_{ji}$ with $w_j=\pi/(2s_j)$. For $a_i=\rho i$ with $\rho>0$ sufficiently small this is invertible. The odd coefficients of $\tanh x$ are nonzero and alternate by $y'=1-y^2$. The leading determinant uses powers $1,3,\ldots,2m-1$ and contains two nonzero Vandermonde factors in the squared nodes.
+
+Fix the $s_j$ and then $\rho$. No assumption on $L$ is needed. Choose a small positive $\lambda$ by the implicit function theorem. The limiting joint derivative is block triangular with invertible diagonal blocks. Its zeros persist for small fixed $\eta>0$ by the $C^1$ convergence. Now separate the seven old times by divided differences. Rank $7+m$ in these parameters gives full row rank in the pair of displacement lists, so the ambiguity persists for an open set of schedules. The differing old interior coordinate cannot be confused with a new one. This proves Theorem~\ref{thbad}.
+
+
+\pg
+\input{eight.tex}
+\pg
+\input{transition.tex}
+\pg
+\section{Reproducing the inequalities}\label{reader}
+
+Run from the package folder with Python 3.11 and \file{python-flint} 0.9.0. Leave assertions enabled. These commands cover the main proof. The programs create the polynomial data from their formulas. No downloaded tables are needed.
+
+\begin{small}
+\begin{verbatim}
+python -I -B verify/cube_integer.py
+python -I -B verify/cube_strips.py
+
+python -I -B verify/six_pairs.py
+python -I -B verify/six_slopes.py
+python -I -B verify/seven_pair.py
+python -I -B verify/seven_rational.py
+
+python -I -B verify/six_integer.py
+python -I -B verify/cube6_middle.py
+python -I -B verify/cube6_strips.py
+
+python -I -B verify/bounds.py
+python -I -B verify/eight_integer.py
+\end{verbatim}
+\end{small}
+
+\parttitle{First two groups}
+The first checks the five rectangles through degree 1320, then 15 middle inequalities and 13,500 endpoint coefficients. The second checks two regular answers, two separating times, six simple crossings, the seven distinct crossings on page~\pageref{sevenexample}, and the local signs in (16). The alternative script \file{verify/seven.py} repeats the certificate of (16) with real ball arithmetic, differentiating $BK=B_z$ by the product rule. It is not needed for the proof.
+
+\parttitle{Sixth determinant}
+The compact script computes 528,320 Bernstein coefficients directly from integer evaluations, then tests their signs and both transition brackets. The two short-time programs, \file{cube6_middle.py} and \file{cube6_strips.py}, verify the middle boxes and 9,488 strip inequalities.
+
+\parttitle{Eight readings}
+The small script checks the scalar constants in the analytic estimates. The last program is the largest calculation. An equivalent split is to run it three times with respective arguments \file{0}, \file{1}, \file{2}. Each processes one full band of (25). The option \file{--smoke} only exercises three individual points and proves no interval. All three bands must pass. The proof uses their integer comparisons, independent of the printed timings and the order of the bands.
+\pg
+\section{Checks, scope and sources}
+
+\parttitle{What a reader can check separately}
+The regular examples in six dimensions and the seven-time construction use local certificates. The proof giving eight as an upper bound requires positivity through order five, the two outer ranges of the sixth determinant and (17). It does not use the example data or the location of a transition within either bracket in (28). The single-time classification requires the finer sign analysis of both brackets. Neither the short-time estimates nor the interpolation bounds depend on a separation of the spatial variables.
+
+The sharp count here is for a known cubic torus. A list that fails to recover the relative position can still separate many particular point pairs. The results on short lists do not say how often a randomly chosen schedule will be ambiguous. In dimensions above six we have lower bounds on the universal number of readings and identification at sufficiently late times. This paper leaves the sharp unrestricted counts in those dimensions open.
+
+\parttitle{Disclosure and audit trail}
+The author used AI assistance in research, proof development, programming, writing and testing. Review was internal and AI-assisted. There is no independent human referee report. The file \file{VERIFY.md} in the package lists what each program checks, what was reproduced and what rests on the arguments in the text.
+\begingroup\small
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{dlmf} \emph{NIST Digital Library of Mathematical Functions}. \href{https://dlmf.nist.gov/}{https://dlmf.nist.gov/}, Release 1.2.9 of 2026-12-15. F.~W.~J.~Olver, A.~B.~Olde Daalhuis, D.~W.~Lozier, B.~I.~Schneider, R.~F.~Boisvert, C.~W.~Clark, B.~R.~Miller, B.~V.~Saunders, H.~S.~Cohl and M.~A.~McClain, eds. Section 20.5, \href{https://dlmf.nist.gov/20.5.E3}{Eq.~20.5.3}. The product for $\theta_3$ gives (3) and the product used in (6).
+\bibitem{faul} M.~Faulhuber. \emph{An application of hypergeometric functions to heat kernels on rectangular and hexagonal tori and a “Weltkonstante” -- or -- how Ramanujan split temperatures}. Ramanujan J. \textbf{54} (2021), 1--27. \href{https://doi.org/10.1007/s11139-019-00224-2}{doi:10.1007/s11139-019-00224-2}, \href{https://arxiv.org/abs/1901.01218}{arXiv:1901.01218}.
+\bibitem{karlin} S.~Karlin and W.~J.~Studden. \emph{Tchebycheff Systems: With Applications in Analysis and Statistics}. Pure and Applied Mathematics, Vol.~XV. Interscience Publishers, New York, 1966.
+\bibitem{wyman} E.~L.~Wyman and Y.~Xi. \emph{Can you hear your location on a manifold?} Preprint (2023). \href{https://arxiv.org/abs/2304.04659}{arXiv:2304.04659}.
+\end{thebibliography}
+\endgroup
+\end{document}

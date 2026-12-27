@@ -1,0 +1,305 @@
+\section{Why eight measurements suffice}\label{eight}
+
+Write $q=e^{-t}$, $c=\cosh t$, $s=\sinh t$. For a list of functions, $W$ denotes their time Wronskian with functions as rows. Use $\V$ for the Vandermonde with powers increasing along columns. For a spatial list $X=(x_1,\ldots,x_5)$ let $W(X,z)$ be the Wronskian of $K(x_i,\cdot)$ followed by $K(z,\cdot)$. Coincident nodes in a quotient by $\V$ are interpreted by continuity. Set
+\[
+ L_X=s^{-20}\prod_{i=1}^5(c+x_i)^8,\qquad
+ R(X,z,t)=L_X\,\frac{W(X,z)}{\V(X,z)} .
+\]
+The factor $L_X$ is independent of the last spatial argument. This will allow an integral over that argument. Two inequalities suffice, for $q$ outside and inside $(.233,.398)$.
+
+\begin{lemma}[Outside the interval]\label{outer}
+For $z\in[-1,1]$, $\Delta_6(z,t)>0$ if $q\le .233$ or $q\ge .398$.
+\end{lemma}
+
+\begin{lemma}[Inside the interval]\label{inside}
+For all six spatial arguments in $[-1,1]$, including coincidences,
+\[
+        (\partial_t^2+A\partial_t+B_0)R(X,z,t)>0                 \tag{17}
+\]
+with the following constants on the three closed subintervals.
+\end{lemma}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Range of $q$ & $A$ & $B_0$ & $B_0-A^2/4$\\ \midrule
+$[.340,.398]$ &18&113&32\\
+$[.300,.340]$ &20&120&20\\
+$[.233,.300]$ &24&155&11\\ \bottomrule
+\end{tabular}
+\end{center}
+
+At $q=.300$ and at $q=.340$ the inequality (17) holds with the constants of both adjacent rows. The drift $A$ increases in forward time. The estimates in Lemma~\ref{inside} concern six freely varying positions and one time. We prove them beginning on page~\pageref{angular}. The proof of Lemma~\ref{outer}, including the narrower interval on which the determinant can actually become negative, begins on page~\pageref{window}.
+
+We first show how these two lemmas give the upper bound. Suppose two distinct lists of six cosines agree at eight times, counted with multiplicity. (i) The step function $h$ of Section~3 then has five sign changes, and we fix five positions separating its signs. (ii) The function $\Phi(t)$ of (18), an integral of $h$ against $R$, has at least three zeros by Rolle's theorem (Section~23). (iii) Lemma~\ref{outer} and the positivity through order five make $\Phi$ positive for $q$ outside $(.233,.398)$, so the zeros lie in a short time interval $I$. (iv) Inside $I$, Lemma~\ref{inside} gives $\Phi''+A\Phi'+B_0\Phi>0$. Since $B_0-A^2/4\le32$, $\Phi$ cannot be positive between two zeros closer than $\pi/\sqrt{32}$, and $I$ is shorter than that. This excludes three zeros (Section~24).
+\pg
+\section{Five fixed positions and three zeros}
+
+Suppose that distinct lists of six cosines agree at eight positive times counted with multiplicity. Let $h$ be the difference of counting functions in Section~3, and $J_0(t)$ the difference of log readings. Proposition~\ref{count} and the order-five result force $h$ to have exactly five sign changes. Choose five distinct positions $x_1<\cdots<x_5$ separating its six successive signs. A position can lie at a common endpoint of successive intervals. Exchange the two lists if needed to have
+\[
+              h(z)\prod_{i=1}^5(z-x_i)\ge0
+                  \quad\text{almost everywhere}.
+\]
+
+All initial time Wronskians of $X$ are positive by Lemma~\ref{positive}. Use the consecutive-minor identity
+\[
+ \left(\frac{W(Y,f)}{W(Y,g)}\right)'=
+       \frac{W(Y)W(Y,g,f)}{W(Y,g)^2},\qquad W(\varnothing)=1.
+\]
+It follows by differentiating the last column in the determinants and applying the two-by-two complementary minor formula. For $Y$ each successive prefix of $X$, take $g$ the next function and $f=J_0$. Division by the nonvanishing Wronskian preserves zeros. If a quotient has $m$ zeros, its derivative has at least $m-1$, counting multiplicities. Thus the function
+\[
+ \Phi(t)=L_X W(X,J_0)
+       =\int_{-1}^{1}h(z)\V(X,z)\,R(X,z,t)\,\dd z                \tag{18}
+\]
+has at least three zeros.
+
+Whenever $q\le.233$ or $q\ge.398$, Lemma~\ref{outer} and positivity through order five imply $W(X,z)/\V(X,z)>0$. Indeed apply the spatial Wronskian argument at this fixed time to the six consecutive time derivatives. Hence $\Phi>0$ there. The weight in (18) is nonnegative and strictly positive on a set of positive measure. Since it is independent of $t$, Lemma~\ref{inside} gives
+\[
+                 \Phi''+A\Phi'+B_0\Phi>0
+\]
+on each closed piece. All three zeros lie in $I=(-\log .398,-\log .233)$.
+\pg
+\section{A short interval excludes a third zero}
+
+If $\Phi>0$ between two zeros $u<v$ in $I$, put
+\[
+        U(t)=\exp\left(\tfrac12\int_u^t A(w)\,\dd w\right)\Phi(t).
+\]
+Then $U''+32U>0$ on the smooth pieces because $B_0-A^2/4\le32$. At an interior break the jump in $U'$ is $[A]U/2\ge0$, where $[A]>0$ is the jump of $A$, so the inequality holds in distributions as well. Test against $\sin(\pi(t-u)/(v-u))$. Both functions vanish at $u,v$, so integration by parts gives
+\[
+ 0<\left(32-\frac{\pi^2}{(v-u)^2}\right)
+       \int_u^v U(t)\sin\left(\frac{\pi(t-u)}{v-u}\right)\,\dd t.
+\]
+But $\log(398/233)<.54<\pi/\sqrt{32}$. This contradiction excludes any such interval. A stationary zero has $\Phi''>0$ even at a break, hence is a strict double minimum. It cannot coexist with another zero. Three simple zeros also give a positive interval between zeros. This proves the upper bound of eight. Sharpness was shown in Section~17 for one schedule and in Section~20 for all schedules in an interval.
+
+\parttitle{Stability in dimension six}
+Every combination of six initial spatial jets of $K$ with nonzero coefficient vector has at most seven zeros in time. Here a node of multiplicity $r$ contributes rows of orders $0,\ldots,r-1$. The six rows are ordered by position, and positions may coincide, as Lemma~\ref{positive} allows. If the last nonzero coefficient is before the sixth row, use the first five positive Wronskians. Otherwise the coefficient $c_6$ of the sixth row is nonzero. Use the first five rows for $X$ and the combination for $J_0$. The determinant in (18) reduces by linearity to $c_6$ times the confluent Wronskian. After division by $c_6$ and by the confluent Vandermonde of the six positions, $\Phi$ is $R(X,z,t)$ at these confluent positions, so both lemmas and the same zero bound apply.
+
+For a variation $P+\eps Q$ of the polynomial in Section~4, differentiating its contour integral and integrating by parts gives the log variation
+\[
+      -\frac{1}{2\pi\ii}\int_{\mathcal C} K(w,t)\frac{Q(w)}{P(w)}\,\dd w .
+\]
+Partial fractions identify nonzero $Q$ of degree below six with nonzero combinations of the six spatial jets. The eight readings have full column rank. Select an invertible minor locally and apply Section~4 to obtain both optimal exponents.
+\pg
+\section{Clearing the differentiated determinant}\label{angular}
+
+Sections 25 to 33 prove Lemma~\ref{inside}. Letters introduced in these sections, among them $g$, $h$, $p$, $\ell$ and $v$ below, have their new meanings only here. To prove (17) set $x_i=2y_i-1$ on each of the six rows, with $x_6=z$. Freeze the factor $\big(B(x,t)/(c+x)\big)^8$ in each row. Use the six columns
+\[
+ R_j(y,\tau)=\left(\frac{B(x,t)}{c+x}\right)^8
+       (\cosh\tau+x)^8\partial_\tau^j K(x,\tau),\qquad 0\le j\le5 .
+\]
+Divide the determinant by $\V(y)$ and take its value and first two $\tau$ derivatives at $\tau=t$. Call them $T,T',T''$. The frozen factors are positive at every real test point.
+
+Apart from positive constants, the function differentiated in (17) now has the scalar factor $(\sinh\tau)^{-20}(\cosh\tau+z)^{-8}$. Indeed $\V(x)=2^{15}\V(y)$, and $L_X$ includes the first five row factors involving $c+x_i$. The logarithmic derivative of the scalar factor is $-20c/s-8s/(c+z)$. Write
+\[
+ \begin{aligned}
+  g&=1+q^2,\quad h=1-q^2,\quad p=1+2qz+q^2,\\
+  \ell&=Ah-40g,\quad v=80q^2+400g^2-20Ahg+B_0h^2.
+ \end{aligned}
+\]
+The product rule, followed by division by the scalar factor and multiplication by ${4q^2h^2(c+z)^2}$, reduces (17) to
+\[
+ \begin{aligned}
+  J&= C_0T+C_1T'+C_2T''>0,\\
+  C_0&=v p^2-8h^2(g+\ell)p+72h^4,\\
+  C_1&=h\ell p^2-16h^3p,\qquad C_2=h^2p^2 .
+ \end{aligned}                                                  \tag{19}
+\]
+Only the last spatial argument appears in the three coefficients. The alternating part of the determinant divided by $\V(y)$ is symmetric in all six arguments. The proof uses this distinction to keep the last argument separate.
+
+We will enclose $J$ on the entire spatial cube at a grid of rational $q$. The passage between grid points will use uniform complex bounds.
+\pg
+\section{Polynomial rows and alternants}
+
+Let $B_j=\partial_t^j B$, $M_s=sB/(c+x)$ and $M_c=cB/(c+x)$. These last two functions are entire in $x$ by the product on page~\pageref{polys}. Differentiating $BK=B_x$ gives
+\[
+ W_j=B^{j+1}\partial_t^j K
+     =B^j\partial_x B_j-\sum_{a=1}^j\binom ja B_a B^{a-1} W_{j-a}.
+\]
+The value and two derivatives of each row entry in (19) are
+\[
+ \begin{aligned}
+ & B^{7-j}W_j,\\
+ & B^{6-j}(W_{j+1}+8 M_sW_j),\\
+ & B^{5-j}\big(W_{j+2}+16M_s W_{j+1}+(8M_c B+56M_s^2)W_j\big).
+ \end{aligned}                                                    \tag{20}
+\]
+At each grid point use the rounded polynomial inputs and outputs specified on page~\pageref{round}. This gives triples of polynomials of degree at most 159 in $y$. Denote the resulting approximation of $J$ by $G$. The rule for multiplying triples is
+\[
+ (a,b,c)(d,e,f)=(ad,ae+bd,af+2be+cd).
+\]
+Write $r_{l,j}$ for the triple at power $l$ in column $j$.
+
+For an increasing list $L=(L_0,\ldots,L_5)$ of powers define
+$s_L(y)=\det[y_i^{L_j}]/\V(y)$. Cauchy--Binet applied in the triple ring gives the rounded normalized determinant and its two derivatives as
+\[
+                    \sum_L s_L(y)\det[r_{L_i,j}].                 \tag{21}
+\]
+All the $s_L$ are nonnegative on the cube. With $w$ the last variable, the branching identity is
+\[
+ s_L(y_1,\ldots,y_5,w)=
+  \sum_{L_i\le I_i<L_{i+1}}s_I(y_1,\ldots,y_5) w^{\sum L-\sum I-5}.
+                                                                    \tag{22}
+\]
+For its proof subtract $w^{L_{i+1}-L_i}$ times column $i$ from column $i+1$, from right to left. Expand on the last row and extract $y_j-w$ from each remaining row. Finite geometric sums give (22), proving the claim by induction from one variable.
+\pg
+\section{Bounding the large powers}
+
+A direct sum over six-element subsets of $0,\ldots,159$ is expensive. We retain all lists with $L_5\le18$. Set $k=13$, $L_i^*=\min(L_i,k+i)$ and $\mu_i=L_i-L_i^*$. For every omitted list we have
+\[
+            0\le s_L(y)\le s_{L^*}(y)
+               \prod_{i=0}^5\binom{\mu_i+i}{i}.                  \tag{23}
+\]
+Here is a proof. The numbers $L_i-i$, reversed, give the row lengths of a diagram. Recursion (22) fills the boxes using six letters, weakly increasing across rows and strictly increasing down columns. Indeed the interlacing in (22) removes a strip with at most one box per column. Its size is the exponent of the last letter. The remaining diagram is filled recursively. A filling contributes the product of its letters' variables, with repetition.
+
+Cut after column $k$. Each filling gives a pair of fillings, one of the clipped diagram and one of the excess diagram with row lengths $\mu_i$ in reverse. The map is injective and every monomial from the excess is at most one. Taking the confluent limit of its alternant at all ones gives its number of fillings,
+\[
+                 \prod_{a<i}\left(1+\frac{\mu_i-\mu_a}{i-a}\right).
+\]
+To see this, the derivative rows at 1 are successive falling factorials in the exponents, which have the same Vandermonde as successive powers. Replacing each $\mu_a$ in a numerator by zero proves (23).
+
+\parttitle{Grouping the omitted terms}
+Let $j$ be the first index with $L_j>k+j$. The indices $i\ge j$ then all exceed $k+i$. The clipped suffix is fixed. For the suffix rows form the componentwise nonnegative triples
+\[
+                 H_{ia}=\sum_{l>k+i}\binom{l-k}{i}|r_{l,a}|.
+\]
+The binomial weight is the factor in (23). Discarding ordering and distinctness among suffix indices only increases a sum of nonnegative products. We retain cancellation in the prefix before bounding the suffix.
+\pg
+\section{A signed bound and a positive change of basis}
+
+Set $u_i=y_i/(1-y_i)$. For the last variable write $c^{[b]}$ for the triple of coefficients at $u_6^b$ of $(1+u_6)^2(C_0,C_1,C_2)$, for $0\le b\le2$. Indeed $z=(u_6-1)/(u_6+1)$ in (19). Fix a prefix of length $j$ and its subset of $j$ columns. Let $(x,y,z')$ denote its signed minor in the triple ring. On the remaining columns take the permanent of the suffix rows $H_{ia}$, giving $(u,v,w)$. With $(c_0,c_1,c_2)=c^{[b]}$ use the bound
+\[
+   |c_0 x+c_1 y+c_2 z'|u+|c_1 x+2c_2 y|v+|c_2 x|w.               \tag{24}
+\]
+This is the triple product rule followed by the triangle inequality. Sum over the column choices and the first excess index, adding each bound to the coefficient for its clipped list and $b$. Empty minors have triple $(1,0,0)$.
+
+For each retained $L,b$, let $D$ be the dot product of $c^{[b]}$ with the minor in (21), and $E$ the accumulated bound. By (23) and (24), using $D-E$ and $D+E$ in the basis $s_L(y)u_6^b$ gives lower and upper polynomials for $(1+u_6)^2 G$. Round the lower coefficients down and upper coefficients up at scale $2^{124}$.
+
+\parttitle{The change of basis}
+After multiplying each polynomial by $\prod_i(1+u_i)^k$, use
+\[
+        s_L(y)\prod_i(1+u_i)^k
+          =\frac{\det[u_i^{L_j}(1+u_i)^{18-L_j}]}{\V(u)} .
+\]
+At step $n=0,\ldots,17$, replace each power $i\le n$ by the sum of powers $i,i+1$. Do so in descending $i$, leaving higher powers unchanged. A starting monomial $u^i$ ends as $u^i(1+u)^{18-i}$. In each alternating product a move into an occupied power contributes zero. All other moves preserve strict ordering and have positive sign. This implements the exterior power of the Pascal transformation using additions alone.
+\pg
+\section{The three tests at the grid points}\label{grid}
+
+Apply (22) to separate $u_6$. Expand each five-variable $s_I$ into monomials by the same recurrence. Symmetry allows one representative for each sorted vector of exponents. In counting fillings for a fixed content take its last entry as the size of the last strip. Each such filling contributes once. There is no orbit multiplicity in a representative coefficient.
+
+The degrees are at most 13 in each of the first five variables and 15 in the last. Thus the calculation has $\binom{18}{5}\cdot16=137{,}088$ representative coefficients. To compare against a constant, its coefficient at exponents $(a_1,\ldots,a_6)$ is multiplied by
+\[
+        \binom{15}{a_6}\prod_{i=1}^5\binom{13}{a_i},
+\]
+from the common denominator. Coefficient inequalities therefore imply the pointwise inequalities up to the faces by continuity.
+
+Put $H_*=2000$, $q=n/H_*$, $b=7/6$. For each of the three bands of (17), $[a,e]$ denotes its interval of integer grid indices. Use the same $A,B_0$ for 39 nodes beyond each end. The tests in \file{eight_integer.py} are
+\[
+\begin{aligned}
+ G_n&\ge 10^{-8} &&(a\le n\le e),\\
+ G_n/b&\le G_{n+1}\le bG_n &&(a\le n<e),\\
+ (2-b^j)G_v&\le G_{v+\sigma j}\le b^j G_v &&(1\le j\le39),
+\end{aligned}                                                       \tag{25}
+\]
+where $(v,\sigma)$ is either $(a,-1)$ or $(e,1)$. For every comparison use a lower coefficient on the larger side and an upper one on the smaller side. In the last lower test use the upper coefficient for $G_v$ if $2-b^j$ is positive and the lower one if negative. In the table below, the shared ends $600$ and $680$ are counted in both bands.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Grid indices & Central & Extra & Total\\\midrule
+$680$ through $796$&117&78&195\\
+$600$ through $680$&81&78&159\\
+$466$ through $600$&135&78&213\\\midrule
+All three bands&333&234&567\\\bottomrule
+\end{tabular}
+\end{center}
+\pg
+\section{Exact arithmetic and analytic bounds}
+
+\parttitle{Signed integers}
+At each grid point the triples have scale $2^{384}$ and the weight polynomials $C_0,C_1,C_2$ of (19) have scale $H_*^8$. Divide by their combined scale $2^{6\cdot384}H_*^8$ with the directed rounding described after (24). For speed the program stores both bounds and all last-variable powers as one integer. The lower and upper coefficients form consecutive signed digits in base $2^{288}$. Multiplication by $u_6$ shifts by two digits.
+
+From this stage on all operations are integer linear with nonnegative coefficients. Run the same integer operations with every input digit equal to one. The sum of all output coefficients including permutations is
+\[
+  M=3\sum_{L_5\le18} 2^{6k+15-\sum L}
+                        \prod_{a<i}\frac{L_i-L_a}{i-a}.
+\]
+Indeed at all $u_i=1$ each $y_i=1/2$, $s_L$ is homogeneous of degree $\sum L-15$, and the three possible last powers contribute equally. Twice the largest absolute input digit times $M$ is checked to be less than the base. This guarantees unique signed decoding of the final results. Intermediate packed integers require no rounding.
+
+\parttitle{A common complex neighborhood}
+For $|q|\le3/5$ and $\operatorname{dist}(y,[0,1])\le1/24$, the sum of the distances of $x=2y-1$ from $\pm1$ is at most $13/6$. Thus $x$ lies in the filled Bernstein ellipse of parameter $3/2$. From the Laurent formulas for $T_n,U_{n-1}$,
+\[
+             |T_n(x)|\le(3/2)^n,\qquad |T'_n(x)|\le n^2(3/2)^n .
+\]
+For $0\le j\le7$, $|B_j|<a_j$ and $|\partial_x B_j|<a_{j+1}$ with
+\[
+ a=(4,6,20,120,900,9000,110000,1500000,25000000).
+\]
+For these bounds sum $\mathbf1_{j=0}+2\sum_{n\ge1}n^{2j}(3/2)^n(3/5)^{n^2}$ through $n=7$ and use twice the $n=8$ term for the remainder. The successive ratio is less than $1/2$ even at $j=8$.
+\pg
+\section{Uniform estimates through spatial collisions}
+
+Let $r=3/5$. In the Jacobi product remove $1+2qx+q^2$ before estimating $M_s=hB/(1+2qx+q^2)$ and $M_c=gB/(1+2qx+q^2)$. This removes any potential poles in the complex neighborhood. Both functions are bounded there by
+\[
+ (1+r^2)\exp\left(\frac{r^2+(13/6)r^3}{1-r^2}
+                          +\frac{r^6}{1-r^4}\right)<6.
+\]
+Indeed the first contribution sums the bounds on the $q^{2j}$ and $2xq^{2j-1}$ terms, omitting the angular factor for $j=1$. The last contribution sums the remaining $q^{4j-2}$ terms.
+
+Insert the caps $a_j,a_{j+1},6$ into the recurrence for $W_j$ and (20), replacing subtraction by addition. For each column $j$ this bounds all three entries strictly below $P_j$, where
+\[
+                    P=(10^8,10^9,10^{10},10^{11},10^{12},10^{14}).
+\]
+On real $z\in[-1,1]$ each $|C_i|<10^5$ by (19) and $|q|\le3/5$. The short rational tests including these caps are in \file{bounds.py}.
+
+\parttitle{Eliminating the Vandermonde}
+Replace successive rows by divided differences at the first one, two, and up to six real nodes. This divides the determinant by $\V(y)$ exactly. An order-$i$ divided difference has magnitude at most the supremum of the absolute $i$th derivative divided by $i!$. For a complex-valued function apply the real bound after rotating to the phase of the difference and taking the real part. Limits include all repeated nodes. Cauchy's estimate therefore bounds entries in the new row by $24^i P_j$.
+
+The determinant and its first two derivatives have $1,6,36$ product-rule terms, counting multiplicity. Consequently throughout the complex $q$-disc, uniformly in the real angular variables,
+\[
+              |J|\le10^5\cdot43\cdot6!\cdot24^{15}\prod_j P_j
+                         <10^{95}.                                \tag{26}
+\]
+\pg
+\section{From the Fourier series to the integer rows}\label{round}
+
+At all grid points $0<q\le.4175<.42$. Truncate $B_j$ at frequency 20. The omitted parts for both $B_j$ and $\partial_x B_j$ have norm below $10^{-130}$ on the angular neighborhood. Use twice the first omitted term of the majorant with $j=8$ and $r=.42$.
+
+To approximate $M_s,M_c$, subtract $q^{420}$ from the truncated $B$ before dividing by $1+2qx+q^2$. This makes division exact, since
+\[
+ 1+2\sum_{m=1}^D q^{m^2} T_m(-\cosh t)=(-1)^D q^{D(D+1)}
+\]
+by telescoping at $q=e^{-t}$. The denominator on the angular neighborhood has real part at least $1-(13/6)q+q^2>1/4$. Hence the two quotient errors are less than $10^{-127}$. All other uses of $B$ retain the original constant term.
+
+\parttitle{Two rounds of directed rounding}
+Use common denominator $H_*^{420}$ and $\partial_x=\tfrac12\partial_y$. Round down each coefficient of every input polynomial at scale $2^{384}$. Each input error including truncation is below $10^{-110}$, since rounding contributes at most $21(25/24)^{20}2^{-384}$. The earlier strict caps still hold with this addition.
+
+Every expression in (20) is homogeneous of degree eight in the inputs, counting $\partial_xB_j$ as one input. Replace the factors one at a time. Each input cap is at least one, so the error is at most $8\cdot10^{-110}$ times the corresponding positive majorant. The degree in $y$ is at most $8\cdot20-1=159$ because each $W_j$ has one spatial derivative. Final coefficient floors at the same scale add at most $160(25/24)^{160}2^{-384}$. The total error in each of the three entries for column $j$ is below $10^{-108}P_j$.
+
+Apply the divided-difference estimate to these errors and telescope the six columns, using (26) also for the rounded rows. At every node this gives
+\[
+                    |J-G_n|<6\cdot10^{-13}.                        \tag{27}
+\]
+\pg
+\section{Passing between the time nodes}
+
+Fix all angles and one band's weights. In a grid cell $q=(n+\tau)/H_*$, $0\le\tau\le1$, interpolate from the 80 nodes $n-j,n+1+j$ for $0\le j\le39$. By (25),
+\[
+ |G_{n-j}-G_n|\le(b^j-1)G_n,\quad
+ |G_{n+1+j}-G_{n+1}|\le(b^j-1)G_{n+1}.
+\]
+Beyond an edge first move $d$ steps to it, using $(b^d-1)+b^d(b^{j-d}-1)=b^j-1$. Set
+\[
+ w_j=\frac{39!\,40!}{(39-j)!(40+j)!},\qquad
+ D=\prod_{i=1}^{39}\left(1+\frac{\tau(1-\tau)}{i(i+1)}\right)
+                \le e^{1/4}<4/3 .
+\]
+The Lagrange weight at $n$ is $(1-\tau)D$. At $n-j$ for $j>0$ it is $(-1)^j D\tau(1-\tau)w_j/(j+\tau)$. The other half uses $1-\tau$ in place of $\tau$. The alternating magnitudes on each half decrease, so each half has nonnegative sum. The two sums add to one.
+
+Replace each half by its nearest central value. The resulting interpolation is at least $m=\min(G_n,G_{n+1})$. The cost of restoring the true $G$ on both halves is at most
+\[
+       \frac43\cdot\frac14(1+b)m
+                  \sum_{j=1}^{39}w_j(b^j-1)/j<\frac{13}{18}m ,
+\]
+by a rational sum below one. The sum of the absolute weights is bounded by $\tfrac43(1+\tfrac12\sum_{j=1}^{39}1/j)<5$, so (27) costs less than $3\cdot10^{-12}$.
+
+Every point of the node interval has a complex $q$-disc of radius $9/50$ inside $|q|\le3/5$. The product of distances to the 80 nodes is at most $(40!)^2/H_*^{80}$. By (26), Cauchy's estimate and the real interpolation remainder, the final loss is bounded by $10^{95}(40!/360^{40})^2<10^{-13}$. Since $m\ge10^{-8}$, we have $J>2\cdot10^{-9}$. This proves Lemma~\ref{inside}.

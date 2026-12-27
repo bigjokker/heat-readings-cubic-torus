@@ -1,0 +1,7 @@
+5/4 signed slope times 10^15 in -1397 -1396
+32/25 signed slope times 10^15 in 253 254
+131/100 signed slope times 10^15 in -116 -115
+67/50 signed slope times 10^15 in 104 105
+137/100 signed slope times 10^15 in -189 -188
+7/5 signed slope times 10^15 in 849 850
+PASS six transverse crossings

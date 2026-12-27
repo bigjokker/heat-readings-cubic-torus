@@ -1,0 +1,24 @@
+0.04 omitted per-entry terms below 2^-135
+0.04 start u
+2.7 permanent done
+3.96 signed done 2 7
+3.97 u 0 leading,abs-first,tail bit sizes at 1 2148 2125 2128
+3.98 ('u', 0) Bernstein 1185 nonpositive 0 first [] right sign True
+3.98 u 1 leading,abs-first,tail bit sizes at 1 2147 2125 2128
+3.99 ('u', 1) Bernstein 1185 nonpositive 0 first [] right sign True
+3.99 start y
+4.78 permanent done
+5.48 signed done 6 11
+5.48 y 0 leading,abs-first,tail bit sizes at 1 1987 1977 1979
+5.49 ('y', 0) Bernstein 1185 nonpositive 0 first [] right sign True
+5.49 y 1 leading,abs-first,tail bit sizes at 1 1986 1977 1979
+5.5 ('y', 1) Bernstein 1185 nonpositive 0 first [] right sign True
+5.5 y 2 leading,abs-first,tail bit sizes at 1 1986 1977 1979
+5.51 ('y', 2) Bernstein 1185 nonpositive 0 first [] right sign True
+5.51 y 3 leading,abs-first,tail bit sizes at 1 1985 1977 1979
+5.52 ('y', 3) Bernstein 1185 nonpositive 0 first [] right sign True
+5.52 y 4 leading,abs-first,tail bit sizes at 1 1985 1977 1979
+5.53 ('y', 4) Bernstein 1185 nonpositive 0 first [] right sign True
+5.53 y 5 leading,abs-first,tail bit sizes at 1 1984 1977 1979
+5.54 ('y', 5) Bernstein 1185 nonpositive 0 first [] right sign True
+5.54 PASS both strips

@@ -1,0 +1,38 @@
+0.22 analytic tail and derivatives justified
+0.53 theta at integer z 0
+12.68 theta at integer z 8
+29.39 theta at integer z 16
+47.41 theta at integer z 24
+66.83 theta at integer z 32
+87.33 theta at integer z 40
+108.98 theta at integer z 48
+131.41 theta at integer z 56
+154.68 theta at integer z 64
+178.47 theta at integer z 72
+203.34 theta at integer z 80
+228.65 theta at integer z 88
+254.62 theta at integer z 96
+281.04 theta at integer z 104
+307.63 theta at integer z 112
+334.62 theta at integer z 120
+358.56 theta at integer z 127
+396.47 angular homogenization complete
+396.77 Bernstein floors through 0
+402.46 Bernstein floors through 32
+408.18 Bernstein floors through 64
+413.93 Bernstein floors through 96
+419.68 Bernstein floors through 128
+425.44 Bernstein floors through 160
+431.24 Bernstein floors through 192
+436.98 Bernstein floors through 224
+442.53 negative witness 1 sign changes 2 margins 235171846811 104165148969
+442.82 negative witness 2/5 sign changes 2 margins 467917057259 940163176412
+443.1 negative witness 1/10 sign changes 2 margins 319396311904 308381006846
+443.61 negative witness -75680421513/1000000000000 sign changes 2 margins 362833277073 133679981112
+444.04 log(3) signs +,-,+ and z=-1 always positive
+445.66 left contact certified 116801443529/500000000000 233602887059/1000000000000
+447.33 right contact certified 79453450741/200000000000 198633626853/500000000000
+447.75 outer 116801443529/500000000000 low {1: 113, 3: 141} issues [] []
+463.78 outer 198633626853/500000000000 high {1: 243, 3: 11} issues [] []
+479.72 outer 198633626853/500000000000 high {3: 254} issues [] []
+479.72 PASS exact two contacts and signs in the full compact interval

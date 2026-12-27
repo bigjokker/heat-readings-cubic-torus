@@ -1,0 +1,249 @@
+\section{The two transitions of the sixth determinant}\label{window}
+
+There is more information in the test for Lemma~\ref{outer} than the two bounds used in (18). Consider a single positive time at which the observations are the value and the first five derivatives. The classification uses $q=e^{-t}$, which runs opposite to time.
+
+\begin{thm}[Single time]\label{single}
+There exist unique transition points with
+\[
+ \begin{aligned}
+  .233602887058&<q_L<.233602887059,\\
+  .397267253705&<q_R<.397267253706 .
+ \end{aligned}                                                     \tag{28}
+\]
+The six observations identify every pair if and only if $q\le q_L$ or $q\ge q_R$. The optimal inverse exponents for this experiment are as follows.
+\end{thm}
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Range of $q$ & Sorted cosines & Folded angles\\ \midrule
+$0<q<q_L$ or $q_R<q<1$ & $1/6$ & $1/12$\\
+$q=q_L$ & $1/7$ & $1/14$\\
+$q=q_R$ & $1/8$ & $1/12$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\parttitle{What changes}
+In the open failure interval $q_L<q<q_R$, $\Delta_6$ takes both signs as a function of $z$. At the left transition it has a unique simple zero at $z=1$. At the right transition it has a unique double zero at an interior point $-.08<z<-.07$. Elsewhere in the successful ranges it is strictly positive, and at $z=-1$ it is positive for every $q$. At $t=\log 3$ its signs at $z=-1,1/4,1$ are respectively $+,-,+$.
+
+These sign claims imply Lemma~\ref{outer}. The count of eight only needs the two outer bounds, so it is insensitive to the precise locations and orders of the contacts.
+
+\parttitle{Beyond the single time}
+The same experiment with six times taken anywhere within \emph{one} of the two closed successful components works, with the initial derivative convention at repetitions. We first prove the sign claims, then derive a criterion for any six prescribed readings on page~\pageref{criterion}.
+\pg
+\section{The sixth compact polynomial}
+
+For $0<q\le Q=18/25$ use $F=B^{36}\Delta_6/q^{21}$, extending by continuity to $q=0$. Apply (4) and Section~7 with
+\[
+     r=6,\quad h=21,\quad N=2100,\quad
+        n=N-h=2079,\quad l=\lfloor6\sqrt N\rfloor-h=253 .
+\]
+Compute the determinant at the integers $z=0,\ldots,127$ and use parity to interpolate on $-126,\ldots,127$. Form the $254\cdot2080$ angular and time Bernstein coefficients on $[-1,1]\times[0,Q]$. Multiply by $S=2^{360}$ and round down. Denote the resulting polynomial by $G$.
+
+Here we bound the absolute Laurent sum in $w$, with $z=(w+w^{-1})/2$, and sum the absolute $q$ coefficients with weight $\rho^m$, $\rho=9/10$. From Section~6 the entry norms in (2) are bounded by
+\[
+       \sum_{m\ge1}\rho^m m^j
+       \sum_{\substack{\nu\mid m\\m/\nu\ {\rm odd}}}
+               2^{i+1}i!\binom{\nu+i}{2i+1}.
+\]
+Sum through 2048, take the floor and add two. The omitted tail is below one by $2m^{17}\rho^m$ with ratio below $.91$. The norm of $B$ is below 6 by summing through frequency 20. Let $M$ be the permanent of the entry bounds times $6^{36}$. The script checks $SM(Q/\rho)^{2101}/Q^{21}<e_0$ with $e_0=11896212411536401235$.
+
+For $i+j\le3$, an absolute error for $\partial_q^i\partial_z^j(SF-G)$ is
+\[
+ E_{ij}=\left\lfloor e_0(2101/Q)^i(36\cdot2101)^j
+                       +(2n/Q)^i l^j\right\rfloor+1.                 \tag{29}
+\]
+Indeed each $q$ differentiation costs at most $m/Q$ at the majorant radius $Q$. Each spatial differentiation costs at most $36m$ since $T'_k=kU_{k-1}$ has Laurent norm $k^2$ and $k\le6\sqrt m$. The sequence $m^{i+j}(Q/\rho)^m$ decreases from 2101. Bernstein forward differences of the rounding errors give the second term, with the factor $1/2$ per spatial derivative.
+\pg
+\section{Certifying the two outer intervals}
+
+Write $\mathcal B_{j,n}(x)=\binom nj x^j(1-x)^{n-j}$. The script \file{six_integer.py} bounds Bernstein means at rational arguments as follows. Multiply each weight by $2^{800}$ and round down. Take the dot product with the coefficient list, subtract the sum of its absolute entries, then divide by $2^{800}$ and round down. This is a lower bound for either sign of the data. Negation supplies the upper bound.
+
+Consider an angular Bernstein row of $G$, viewed as a polynomial in $q$. Subtract $E_{00}$ from every coefficient. If all coefficients are positive, the row is done. Otherwise, for positivity through $q=a$ suppose the resulting list $c_j$ starts positive and has a single nonpositive block $i\le j\le k$, $i<k$. Put $\mu_j=c_j\mathcal B_{j,n}(a/Q)$. Test
+\[
+                  \sum_j\mu_j>0,\qquad \sum_j(k-j)\mu_j\ge0 .
+\]
+Decreasing $q$ multiplies these weights up to a common positive factor by $u^j$ with $0<u\le1$. The function $u^j$ of the real index $j$ lies below its chord on $[i,k]$ and above the same line elsewhere. Hence
+\[
+      \sum_j u^j\mu_j
+         \ge u^k\sum_j\mu_j+
+               \frac{u^i-u^k}{k-i}\sum_j(k-j)\mu_j>0 .
+\]
+The endpoint $q=0$ follows from $c_0>0$. For an upper interval reverse the coefficient list and replace $q/Q$ by $1-q/Q$.
+
+Use $a=.233602887058$ for the lower interval. For the upper one begin at $.397267253706$, after subdividing $z$ at $\zeta=-.075680421513$. For the left restriction the new coefficient at $i$ is the degree-$i$ Bernstein mean of the first $i+1$ entries at $(1+\zeta)/2$. Reverse arguments and indices for the right part. Floor both the scaled weights and then the result in integer units. The test $(l+1)\max|G_{ij}|<2^{800}$ bounds the extra cost by two units per coefficient. Subtract these as well. All angular rows pass on their specified closed intervals.
+\pg
+\section{Negative witnesses and the two contacts}
+
+At $z=-1$ all the Bernstein coefficients in time remain positive after (29). To show failure, the program takes lower bounds on the coefficients of $-SF$ at four fixed positions. For each, the coefficient list of this lower polynomial starts and ends negative and has exactly two sign changes after deleting zeros. Both values at the ends of the listed interval are positive.
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}
+\toprule
+$z$ & Closed interval for $q$\\\midrule
+$1$ & $[.233602887059,.29]$\\
+$.4$ & $[.29,.35]$\\
+$.1$ & $[.35,.38]$\\
+$\zeta$ & $[.38,.397267253705]$\\\bottomrule
+\end{tabular}
+\end{center}
+Descartes' rule after $q/Q=w/(1+w)$ gives strict positivity of each lower polynomial on its interval. A root there would come in addition to the two roots already forced by the exterior signs. A separate check at $1/3$ gives the three signs stated on page~\pageref{window}.
+
+\parttitle{The narrow intervals}
+Let $[a,a+\delta]$ be one of the two closed brackets in (28), with $\delta=10^{-12}$. For degree $m\le n$, a lower bound for a Bernstein row throughout this bracket is
+\[
+       \sum_j \left(c_j-\frac{2n\delta}{\min(a,Q-a)}|c_j|\right)
+                         \mathcal B_{j,m}(a/Q).
+\]
+Each weight's relative change is bounded by the displayed factor, by the binomial formula and $n\delta/\min(a,Q-a)<1/2$. Apply this test to the appropriate signed forward differences, subtract (29) and subdivide the angular Bernstein lists at the rational endpoints below.
+
+In the first bracket $F>0$ for $z\le.99$, $F_z<0$ for $z\ge.99$, and $F_q(q,1)<0$. This gives one simple endpoint contact. In the second bracket $F>0$ off $(-.08,-.07)$, and $F_q>0$, $F_{zz}>0$ throughout its closure. The minimum there increases strictly from negative to positive. It vanishes at a single parameter with one interior double contact.
+\pg
+\section{The sixth determinant at short times}
+
+Return to the notation of Sections~8--14, with $r=6$, $a=\pi^2/t\ge A=30$ and $c=A/a$. This range overlaps the compact test. The two changes are the sizes of the boxes and the treatment of the first correction at each end.
+
+\parttitle{Middle}
+For $u\ge12$ and $y\ge8$ use the following two boxes, covering the region since $u+y\ge30$. Carry (7)--(9) through degree five, using $e^{-1}<46/125$. In (8) one has $R\ge12$ on omitted terms, so $R^je^{-R}$ decreases for $0\le j\le5$. For $k\ge20$, the bracket and $(R+bx)^4$ together still cost at most $(2R)^5$ in absolute coefficient sum. The allowance $2^{-60}$ per entry is unchanged.
+
+For the first column in (7), $g_i$ is affine in $1/y$ and polynomial in $1/u$. Use both endpoints $1/y=d/Y$, $d=0,1$, and the Bernstein coefficients in $U/u$ at indices $0\le l\le i$,
+\[
+ \sum_{j=0}^l\frac{(-1)^j}{(i-j)!}
+        \left(1-\frac{d(i-j)}Y\right)
+              \frac{\binom lj}{\binom ij U^j}.
+\]
+Absolute values are bounded by $1/i!$ through order five. The smallest coefficient for $i=5$ and the error bound (9) give the following outward bounds in \file{cube6_middle.py}.
+\begin{center}\small
+\begin{tabular}{@{}rrll@{}}
+\toprule
+$U$ & $Y$ & Leading term at least & Loss at most\\ \midrule
+12 & 15 & $.003725405$ & $.002251299$\\
+15 & 8 & $.002103930$ & $.000836229$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\parttitle{The strips}
+Take $U=12$ on $u\le U$ and $Y=8$ on $y\le Y$. Use $x=(u/U)^2$ and $x=(y/Y)^2$ respectively. Let $A_j$ be the part of the transformed column of exponential index zero. Keep the first correction $e^{-m_*a}J_j$ separately, with $m_*=2$ on the first strip and $m_*=1$ on the second.
+\pg
+\section{The first corrections retain their signs}
+
+At the antipode take $C_0=\cosh\sqrt v$. In (10) one has
+\[
+ C=C_0\big(1+e^{-2a}H+\cdots\big),\qquad H=2\cosh(2\sqrt v)-1 .
+\]
+This uses $\cosh(3w)/\cosh w=2\cosh(2w)-1$. The columns are
+$C^6(\mathcal D+1)^j(2C_v/C-2/a)$. Taking the logarithmic derivative first gives
+\[
+   J_j=6H A_j+C_0^6 e^{2a}(\mathcal D+1)^j
+                 \left(e^{-2a}\frac{4\sinh(2\sqrt v)}{\sqrt v}\right).
+                                                                    \tag{30}
+\]
+At power $v^k$ in the second term, before multiplying by $C_0^6$, start with $4\cdot 2^{2k+1}/(2k+1)!$ and apply $a\partial_a+2k+1-2a$ exactly $j$ times. Then $v^k=36^k x^k$.
+
+At zero displacement take $S_0=2k+1$ and use $p_j$ of Section~13. Index one comes from $(p,\ell)=(1,1)$ in column zero. In the other columns it comes from $(1,2)$ with reversed sign and argument $2y$. Hence
+\[
+ \begin{aligned}
+ {}[x^k]J_0&=-4aY^{2k}/S_0!,\\
+ {}[x^k]J_j&=\frac{2^{S_0}Y^{2k}}{S_0!}
+             \left(p_j(S_0,a)/a-p_{j-1}(S_0,a)\right),\quad j>0 .
+ \end{aligned}                                                     \tag{31}
+\]
+
+\parttitle{Common scale}
+Each coefficient in (30) or (31) is a Laurent polynomial in $a$ with powers $-1,\ldots,5$. Put
+\[
+          E=(46/125)^{m_* A},\qquad
+          \xi=\frac{e^{-m_*a}}{E c^5}\in(0,1] .
+\]
+Indeed $a^5e^{-m_*a}$ decreases from $A$ onwards. Thus a term $f_ba^b$ of $J_j$ contributes $\xi E f_b A^b c^{5-b}$ after restoring the exponential. Denote the polynomial left after removing $\xi$ by $P_j$. Its degree in $c$ is at most six.
+\pg
+\section{The error after retaining the first correction}
+
+Use (11) and (14) with $j\le5$ and the new widths. Both derivations still apply since $a\ge30$ makes every positive power needed there times its exponential decrease. The next exponential index is four at the antipode and two at the origin.
+
+Keep $0\le k\le200$ and $0\le m<16$. In spatial row $i$ apply $\partial_x^i/i!$, costing $\binom ki$. With $S_0=2k+1$, a common bound for the resulting absolute terms is
+\[
+        2^{62}(m+6)^6e^{-26m}\frac{(10m+42)^{S_0}}{S_0!}.          \tag{32}
+\]
+In fact the tuple count is at most $(m+6)^5$, $j!\le120$ and $\binom ki\le S_0^5$. In (11) and (14) bound the power bases by $6(m+6)$ and $8(m+1)$ respectively. The algebraic prefactor outside the exponential, factorial and these powers is bounded by $2^{10}(m+6)^6(S_0+30m)^{10}$. Apply $v^{10}\le10!\,8^{10}e^{v/8}\le2^{52}e^{v/8}$ at $v=S_0+30m$, and use $e^{1/8}<8/7$.
+
+For $m\ge16$ sum over all powers. For $k>200$ insert $2^{S_0-402}\ge1$ and sum over all powers and all $m$. The two first terms for the resulting sums in $m$ are at most
+\[
+     2^{62}22^6(3/8)^{214},\qquad
+     2^{62-402}6^6\,3^{84}.
+\]
+Both ratios are at most $(7/6)^6(3/8)^6<1/2$. Twice the sum of the two first terms is below $2^{-135}$ per entry.
+
+\parttitle{Coefficient rounding}
+Use unit $2^{-320}$. Before forming the spatial rows, truncate toward zero the two endpoint values in $c$ of each affine leading coefficient and each of the seven power coefficients in $c$ of the correction. The interpolation of the affine leading part costs at most one unit. The correction costs at most seven more, since $c,\xi$ are in the unit interval.
+\pg
+\section{The final two strip tests}
+
+Let $\widehat A,\widehat P$ be the matrices of spatially differentiated rounded polynomials. For each entry of the true matrix write
+\[
+                   \widehat A+\xi\widehat P+\mathcal R .
+\]
+Form three matrices of polynomials in $x$ with nonnegative coefficients, bounding the absolute values of $\widehat A,\widehat P,\mathcal R$ respectively. Call them $M_A$, $M_P$ and $M_R$. Before taking spatial rows use the following bounds on coefficients.
+\begin{itemize}
+\item For $M_A$ take the larger absolute rounded leading value at $c=0,1$.
+\item For $M_P$ take the sum of absolute rounded correction coefficients over the seven powers of $c$.
+\item For $M_R$ use eight units plus the remaining exponential groups through $m=15$, rounded upward using (11) and (14). After taking spatial rows add $2^{-135}$ to every entry's constant term.
+\end{itemize}
+Expand $\det(\widehat A+\xi\widehat P)=L+\xi T+O(\xi^2)$ by subsets, retaining all signs in both $L$ and $T$. Bound the difference of the true determinant from $L$ by
+\[
+ \begin{split}
+   &\sum_{k,h}|[x^kc^h]T|x^k\\
+   &\qquad+\per(M_A+M_P+M_R)-\per(M_A)-[v^1]\per(M_A+vM_P).
+ \end{split}                                                       \tag{33}
+\]
+Here $[v^1]$ denotes the coefficient of $v$. Every term after the signed first correction involves at least two correction columns or at least one error column. In the permanent recursion give these columns weights one and two and cap the sum at two. The part of weight two is exactly the second line of (33).
+
+The degree of $L$ in $c$ is at most one at the antipode and five at the origin. For each Bernstein coefficient in $c$ take the required sign, negative at the antipode and positive at the origin. Subtract (33). All $8\cdot1186=9488$ Bernstein coefficients of the resulting degree-1185 polynomials in $x$ are strictly positive by \file{cube6_strips.py}. This proves $\Delta_6>0$ for $a\ge30$ including both spatial endpoints. Together with the compact signs this finishes Lemma~\ref{outer}.
+\pg
+\section{A test for any fixed six readings}\label{criterion}
+
+Write $f_j(z)$ for the log summand or its specified time derivative at position $j$ of a sorted schedule, $g_j=f'_j$ for its spatial derivative, and
+\[
+                  W(z)=\det[g_j^{(i-1)}(z)]_{1\le i,j\le6}.
+\]
+The five smaller leading Wronskians are positive by the order-five result. Also $W(-1)>0$ by the time Wronskian argument at $-1$, since $\Delta_6(-1,t)>0$ on the whole time line.
+
+\begin{thm}[Six observations]\label{criteria}
+A fixed schedule of length six works for every displacement if and only if $W(z)\ge0$ on $[-1,1]$. Let $m$ be the largest order of a zero there and $m_e$ the largest order at an endpoint. Use zero for an empty set. For a successful schedule the optimal inverse exponents in sorted cosines and folded angles are respectively
+\[
+ \frac{1}{6+m},\qquad
+ \min\left(\frac1{6+m},\frac1{2(6+m_e)}\right).                    \tag{34}
+\]
+\end{thm}
+
+For necessity, if $W$ takes both signs, coalesce the six distinct increasing interior cosines near points of opposite signs. The Jacobians of the six sums at these two configurations have opposite signs by the confluent Vandermonde formula. An injective continuous map of a connected open subset of $\R^6$ into $\R^6$ has consistent orientation at regular points by invariance of domain and local degree. Thus the schedule fails.
+
+\parttitle{A determinant estimate}
+Suppose $W\ge0$. Its zeros are isolated and finite by analyticity and $W(-1)>0$. For $x_1<\cdots<x_6$ and $t$ uniform on the simplex $t_i\ge0$, $\sum_i t_i=1$, we claim
+\[
+       \frac{\det[g_j(x_i)]}{\V(x)}
+                   \asymp \mathbb E\, W\left(\sum_i t_i x_i\right). \tag{35}
+\]
+The comparison uses two positive constants depending on the schedule, uniformly up to collisions. This will explain why isolated contacts of $W$ do not prevent identification.
+\pg
+\section{Quantitative separation at a weak sign}
+
+Factor $g_1$ out of each row. Subtract consecutive rows from the bottom up and expand along the column of ones. By multilinearity, integrate the evaluation determinant of $(g_j/g_1)'$ over the consecutive node intervals. Repeat. All factors taken out are bounded above and below by positive constants by the quotient identity and the first five Wronskians. After five steps the remaining function is $W$ times a factor bounded above and below by positive constants.
+
+The nested integral without those factors is obtained exactly by the same row operations with $1,x,x^2/2!,\ldots,x^4/4!,G(x)$ where $G^{(5)}=W$. Dividing the determinant by the Vandermonde gives the divided difference of $G$ divided by $\prod_{j=0}^4j!$. That divided difference is the average in (35) divided by $5!$. Indeed integrate on the simplex in the direction transferring mass between the first and last vertex. Its two end faces give the divided-difference recursion after division by $x_6-x_1$. Induction from two nodes proves the formula.
+
+Thus (35) is positive except when every node is the same zero $z_0$. Near such a tuple it is comparable to $\max_i|x_i-z_0|^b$ for a zero of order $b$. Normalize the six differences to have maximum magnitude one. The average of the absolute $b$th power of the resulting linear form is continuous with positive minimum on that compact set.
+
+\parttitle{The reading gap}
+The \emph{reading gap} of two lists is the maximum norm of the difference of their reading vectors. Take an interval of length $\rho$ between sorted cosines of the same rank in two lists. The absolute count difference there is at least one. Use the determinant in Section~3 at the $\ell\le5$ sign changes, dividing only by the Vandermonde of the fixed positions. Its coefficients on $g_j$ are uniformly bounded by spatial divided differences. Its sign alternates as required, and its size is the product of the distances to the fixed positions times a normalized determinant.
+
+Remove intervals of radius $c\rho$ about those positions and the zeros of $W$ with $c$ small enough to leave length $\rho/2$. The determinant there has magnitude at least a positive constant times $\rho^{5+m}$ by (35) or the strict lower-order signs. Integration gives a reading gap at least a constant times $\rho^{6+m}$. This proves injectivity and the cosine estimate.
+\pg
+\section{The inverse exponent at a contact}
+
+Apply the preceding proof to the two entries with largest angular gap. On a compact interior subinterval the cosine difference controls that gap linearly. In a sufficiently small endpoint neighborhood only a zero at that endpoint can matter in (35), and the cosine difference controls the square of the angular gap. Nested endpoint neighborhoods cover all small gaps by these cases. Compactness and injectivity give a positive reading gap for larger separations. This proves the angle bound in (34).
+
+\parttitle{Attaining the losses}
+At $z_0$ write $w=z-z_0$ and let $b$ be the order of the zero, taking $b=0$ at a regular point. By invertible linear changes of readings and removal of constants, take the first five summands to start with $w^j$, $1\le j\le5$. Remove their powers through order five from the last summand. If the first remaining term has order $k$, expansion along the last column of $W$ gives order $k-6$, by the nonvanishing fifth Wronskian. Thus $k=6+b$.
+
+Choose two increasing six-tuples $\alpha,\beta$ with matching first five power sums and different multisets. Perturb only the constant term of a monic polynomial with six simple roots in $(1,2)$ or $(-2,-1)$, choosing the side inside the cosine domain. Use offsets $\eps\alpha_i,\eps\beta_i$ from $z_0$. Divide the first five reading differences by $\eps^j$. They extend analytically to power-sum differences at zero, with invertible derivative in the first five coordinates of $\beta$ by Vandermonde. Vary these coordinates by $O(\eps)$ to impose the first five equations exactly. The last discrepancy is $O(\eps^{6+b})$, hence so is the original discrepancy. The cosine gap is of order $\eps$, the angle gap of order $\eps$ in the interior and $\sqrt\eps$ at an endpoint. This proves sharpness and Theorem~\ref{criteria}.
+
+For six coincident times $W=\Delta_6$, proving Theorem~\ref{single}. For nodes in one closed successful component apply (35) in time to the successive spatial derivatives of $K$ at fixed $z$. Its right side is positive unless all times coincide at a transition with the corresponding spatial zero. Thus the same criterion proves identification throughout each such component.

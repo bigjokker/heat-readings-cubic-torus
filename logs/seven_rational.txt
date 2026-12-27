@@ -1,0 +1,4 @@
+D_z between -124692 and -124691
+D_tt between 7399508 and 7399509
+width between 229308789485 and 229308789486
+PASS independent contraction, minors and width transversality
