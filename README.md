@@ -1,5 +1,7 @@
 # Heat readings on a cubic torus
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25701018.svg)](https://doi.org/10.5281/zenodo.25701018)
+
 **bigjokker · Version 1.0.0 · 27 December 2026**
 
 [Read the paper](paper.pdf) · [Verify](VERIFY.md) · [Interactive guide](HEAT_EXPLORER.html) · [TeX source](source/paper.tex) · [Licenses](LICENSE.md)
